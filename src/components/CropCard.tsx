@@ -1,0 +1,148 @@
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+
+import {
+  ArrowUpRight,
+  Sprout,
+  Thermometer,
+  Droplets,
+} from 'lucide-react'
+
+import type { Crop } from '../types/crop'
+
+interface CropCardProps {
+  crop: Crop
+  onSelect?: (crop: Crop) => void
+}
+
+export default function CropCard({
+  crop,
+}: CropCardProps) {
+  const [imageFailed, setImageFailed] = useState(false)
+
+  const location = useLocation()
+
+  const basePath = location.pathname.startsWith('/dashboard')
+    ? '/dashboard/crops'
+    : '/crops'
+
+  const category =
+    crop.cropSubCategoryDTO?.cropCategoryDTO?.description ||
+    'Uncategorized'
+
+  return (
+    <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+      {/* Crop image */}
+
+      <div className="relative h-52 overflow-hidden bg-[#E8F0E3]">
+
+        {crop.presignedUrl && !imageFailed ? (
+          <img
+            src={crop.presignedUrl}
+            alt={crop.description}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-3">
+
+            <Sprout
+              size={72}
+              strokeWidth={1}
+              className="text-[#4C956C]"
+            />
+
+            <span className="text-xs text-[#4C956C]">
+              Image unavailable
+            </span>
+
+          </div>
+        )}
+
+        {/* Category badge */}
+
+        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#123D2B]">
+          {category}
+        </span>
+
+        {/* Crop type badge */}
+
+        {crop.cropType && (
+          <span className="absolute bottom-3 right-3 rounded-full bg-[#123D2B]/90 px-3 py-1 text-xs text-white">
+            {crop.cropType}
+          </span>
+        )}
+
+      </div>
+
+      {/* Crop information */}
+
+      <div className="p-5">
+
+        <p className="mb-2 text-xs font-semibold tracking-wider text-[#4C956C]">
+          {crop.cropId}
+        </p>
+
+        <h3 className="text-xl font-bold text-[#123D2B]">
+          {crop.description}
+        </h3>
+
+        <p className="mt-1 min-h-5 text-sm italic text-gray-500">
+          {crop.scientificName ||
+            'Scientific name unavailable'}
+        </p>
+
+        {/* Environmental information */}
+
+        <div className="mt-5 space-y-3 border-t border-gray-100 pt-4">
+
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+
+            <Thermometer
+              size={17}
+              className="shrink-0 text-[#4C956C]"
+            />
+
+            <span>
+              {crop.optimumTemperature ||
+                'Temperature unavailable'}
+            </span>
+
+          </div>
+
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+
+            <Droplets
+              size={17}
+              className="shrink-0 text-[#4C956C]"
+            />
+
+            <span>
+              {crop.annualRainfall ||
+                'Rainfall unavailable'}
+            </span>
+
+          </div>
+
+        </div>
+
+        {/* Navigate to crop details */}
+
+        <Link
+          to={`${basePath}/${encodeURIComponent(crop.cropId)}`}
+          className="mt-5 flex w-full items-center justify-between rounded-xl bg-[#F0F7ED] px-4 py-3 text-sm font-semibold text-[#123D2B] transition-colors duration-300 hover:bg-[#123D2B] hover:text-white"
+        >
+          View Crop Details
+
+          <ArrowUpRight size={17} />
+
+        </Link>
+
+      </div>
+
+    </article>
+  )
+}

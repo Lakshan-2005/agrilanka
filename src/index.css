@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #123D2B;
+  background-color: #F6F8F2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* ===================================
+   AGRILANKA DARK MODE
+=================================== */
+
+html.dark {
+  color: #e2eee7;
+  background-color: #101d17;
+}
+
+html.dark body {
+  background-color: #101d17;
+  color: #e2eee7;
+}
+
+html.dark .bg-white {
+  background-color: #1c3026;
+}
+
+html.dark .bg-\[\#F6F8F2\] {
+  background-color: #101d17;
+}
+
+html.dark .bg-\[\#E8F0E3\] {
+  background-color: #294536;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #243a30;
+}
+
+html.dark .text-\[\#123D2B\] {
+  color: #e2eee7;
+}
+
+html.dark .text-\[\#4C956C\] {
+  color: #8bc7a4;
+}
+
+html.dark .text-gray-400 {
+  color: #8ca398;
+}
+
+html.dark .text-gray-500 {
+  color: #a3b8ac;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-700 {
+  color: #c2d3c9;
+}
+
+html.dark .text-gray-800,
+html.dark .text-gray-900 {
+  color: #e2eee7;
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: #30483b;
+}
+
+html.dark .divide-gray-100 > :not(:last-child) {
+  border-color: #30483b;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #17291f;
+  color: #e2eee7;
+  border-color: #30483b;
+}
+
+html.dark input::placeholder {
+  color: #8ca398;
+}
+
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-\[\#F6F8F2\]:hover {
+  background-color: #294536;
+}
+
+html.dark .recharts-cartesian-axis-tick-value {
+  fill: #a3b8ac;
+}
+
+html.dark .recharts-legend-item-text {
+  color: #c2d3c9 !important;
+}
+
+html.dark .recharts-cartesian-grid line {
+  stroke: #30483b;
+}
+
+/* ===================================
+   REDUCED INTERFACE ANIMATIONS
+=================================== */
+
+html.reduce-animations {
+  scroll-behavior: auto !important;
+}
+
+html.reduce-animations *,
+html.reduce-animations *::before,
+html.reduce-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
