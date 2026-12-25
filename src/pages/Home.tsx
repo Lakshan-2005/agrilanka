@@ -117,7 +117,7 @@ export default function Home() {
         >
 
           <img
-            src="/images/agriculture-hero.jpg"
+            src="/images/agriculture-hero.webp"
             alt=""
             fetchPriority="high"
             className="h-full w-full object-cover object-center"
