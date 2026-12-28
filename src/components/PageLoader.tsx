@@ -1,22 +1,55 @@
 import { Sprout } from 'lucide-react'
-import { motion } from 'motion/react'
+
+import {
+  motion,
+  useReducedMotion,
+} from 'motion/react'
+
+import useTranslation from '../hooks/useTranslation'
+
+const translations = {
+  en: {
+    loading: 'Preparing your workspace...',
+    tagline: 'AGRICULTURAL INTELLIGENCE',
+  },
+
+  si: {
+    loading: 'ඔබගේ වැඩබිම සූදානම් කරමින්...',
+    tagline: 'කෘෂිකාර්මික බුද්ධි තොරතුරු',
+  },
+
+  ta: {
+    loading: 'உங்கள் பணியிடம் தயாராகிறது...',
+    tagline: 'விவசாய நுண்ணறிவு',
+  },
+}
 
 export default function PageLoader() {
+  const reduceMotion = useReducedMotion()
+
+  const { language } = useTranslation()
+
+  const text = translations[language]
+
   return (
     <div
       role="status"
       aria-live="polite"
+      aria-busy="true"
       className="flex min-h-[70vh] items-center justify-center bg-[#F6F8F2] px-6"
     >
+
       <div className="text-center">
 
         <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
 
           <motion.div
-            animate={{ rotate: 360 }}
+            animate={{
+              rotate: reduceMotion ? 0 : 360,
+            }}
             transition={{
-              duration: 1.5,
-              repeat: Infinity,
+              duration: reduceMotion ? 0 : 1.5,
+              repeat: reduceMotion ? 0 : Infinity,
               ease: 'linear',
             }}
             className="absolute inset-0 rounded-full border-2 border-[#4C956C]/20 border-t-[#4C956C]"
@@ -33,21 +66,30 @@ export default function PageLoader() {
 
         </div>
 
-        <h2 className="mt-6 text-xl font-bold text-[#123D2B]">
+        <h2
+          lang="en"
+          className="mt-6 text-xl font-bold text-[#123D2B]"
+        >
+
           AgriLanka
+
         </h2>
 
-        <p className="mt-2 text-sm text-gray-500">
-          Preparing your workspace...
+        <p className="mt-2 text-sm leading-relaxed text-gray-500">
+
+          {text.loading}
+
         </p>
 
         <div className="mx-auto mt-6 h-1 w-40 overflow-hidden rounded-full bg-[#4C956C]/20">
 
           <motion.div
-            animate={{ x: [-64, 160] }}
+            animate={{
+              x: reduceMotion ? 48 : [-64, 160],
+            }}
             transition={{
-              duration: 1.4,
-              repeat: Infinity,
+              duration: reduceMotion ? 0 : 1.4,
+              repeat: reduceMotion ? 0 : Infinity,
               ease: 'linear',
             }}
             className="h-full w-16 rounded-full bg-[#4C956C]"
@@ -55,11 +97,14 @@ export default function PageLoader() {
 
         </div>
 
-        <p className="mt-6 text-[10px] font-semibold tracking-[0.2em] text-[#4C956C]">
-          AGRICULTURAL INTELLIGENCE
+        <p className="mt-6 text-[10px] font-semibold leading-relaxed tracking-wide text-[#4C956C]">
+
+          {text.tagline}
+
         </p>
 
       </div>
+
     </div>
   )
 }

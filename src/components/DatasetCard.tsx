@@ -10,6 +10,13 @@ import {
 
 import type { Dataset } from '../types/explorer'
 
+import useTranslation from '../hooks/useTranslation'
+
+import {
+  getDatasetLabels,
+  getAvailableRecordsLabel,
+} from '../i18n/explorerLabels'
+
 interface DatasetCardProps {
   dataset: Dataset
   active: boolean
@@ -30,6 +37,13 @@ export default function DatasetCard({
   active,
   onSelect,
 }: DatasetCardProps) {
+  const { language } = useTranslation()
+
+  const labels = getDatasetLabels(
+    dataset.id,
+    language
+  )
+
   const Icon = icons[dataset.id]
 
   return (
@@ -37,17 +51,17 @@ export default function DatasetCard({
       type="button"
       onClick={onSelect}
       aria-pressed={active}
-      className={`group rounded-2xl border p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 ${
+      className={`group min-w-0 rounded-2xl border p-4 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 sm:p-5 ${
         active
           ? 'border-[#123D2B] bg-[#123D2B] text-white'
           : 'border-gray-200 bg-white text-[#123D2B] hover:border-[#4C956C]'
       }`}
     >
 
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between gap-2">
 
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
             active
               ? 'bg-white/10 text-[#D9ED92]'
               : 'bg-[#E8F0E3] text-[#4C956C]'
@@ -68,11 +82,11 @@ export default function DatasetCard({
       </div>
 
       <p
-        className={`text-sm font-medium ${
+        className={`break-words text-sm font-medium leading-relaxed ${
           active ? 'text-white/70' : 'text-gray-500'
         }`}
       >
-        {dataset.name}
+        {labels.name}
       </p>
 
       <h3 className="mt-2 text-3xl font-bold">
@@ -80,11 +94,11 @@ export default function DatasetCard({
       </h3>
 
       <p
-        className={`mt-2 text-xs ${
-          active ? 'text-white/60' : 'text-gray-400'
+        className={`mt-2 text-xs leading-relaxed ${
+          active ? 'text-white/60' : 'text-gray-500'
         }`}
       >
-        Available records
+        {getAvailableRecordsLabel(language)}
       </p>
 
     </button>

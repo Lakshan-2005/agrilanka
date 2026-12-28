@@ -1,5 +1,4 @@
-import useSettings from '../hooks/useSettings'
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 
 import {
   Database,
@@ -21,17 +20,24 @@ import {
 
 import { motion } from 'motion/react'
 
+import useSettings from '../hooks/useSettings'
 import useAnalytics from '../hooks/useAnalytics'
+import useTranslation from '../hooks/useTranslation'
 
 import DatasetCard from '../components/DatasetCard'
 import DataTable from '../components/DataTable'
 
 import { createDatasets } from '../utils/explorerUtils'
+import { getDatasetLabels } from '../i18n/explorerLabels'
 
 import {
   exportCSV,
   exportJSON,
 } from '../utils/exportUtils'
+
+import {
+  explorerTranslations,
+} from '../i18n/explorerTranslations'
 
 import type {
   DatasetKey,
@@ -40,6 +46,10 @@ import type {
 
 export default function DataExplorer() {
   const { settings } = useSettings()
+  const { language } = useTranslation()
+
+  const text = explorerTranslations[language]
+
   const {
     crops,
     categories,
@@ -62,11 +72,12 @@ export default function DataExplorer() {
     useState<SortDirection>('asc')
 
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(settings.rowsPerPage)
-  const [copied, setCopied] = useState(false)
 
-  const [copyError, setCopyError] =
-    useState(false)
+  const [pageSize, setPageSize] =
+    useState(settings.rowsPerPage)
+
+  const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState(false)
 
   const datasets = useMemo(
     () =>
@@ -188,6 +199,7 @@ export default function DataExplorer() {
 
       setTimeout(() => setCopied(false), 2000)
     } catch {
+      setCopied(false)
       setCopyError(true)
     }
   }
@@ -195,10 +207,25 @@ export default function DataExplorer() {
   const paginationButton =
     'rounded-lg border border-gray-200 bg-white p-2.5 transition-colors hover:bg-[#E8F0E3] disabled:cursor-not-allowed disabled:opacity-30'
 
+  const overviewStats = [
+    {
+      label: text.availableDatasets,
+      value: datasets.length,
+    },
+    {
+      label: text.totalRecords,
+      value: totalRecords,
+    },
+    {
+      label: text.exportFormats,
+      value: 2,
+    },
+  ]
+
   return (
     <main className="min-h-screen bg-[#F6F8F2]">
 
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
 
         {/* Header */}
 
@@ -208,24 +235,24 @@ export default function DataExplorer() {
           className="mb-8 flex flex-wrap items-center justify-between gap-5"
         >
 
-          <div>
+          <div className="min-w-0">
 
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#4C956C]">
-              AGRICULTURAL DATA CENTER
+            <p className="mb-3 text-xs font-semibold tracking-wider text-[#4C956C]">
+              {text.tagline}
             </p>
 
             <h1 className="text-4xl font-bold text-[#123D2B] md:text-5xl">
-              Data Explorer
+              {text.heading}
             </h1>
 
-            <p className="mt-3 text-gray-500">
-              Browse, search and export official
-              agricultural datasets.
+            <p className="mt-3 max-w-2xl leading-relaxed text-gray-500">
+              {text.description}
             </p>
 
           </div>
 
           <button
+            type="button"
             onClick={refresh}
             disabled={loading}
             className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
@@ -236,7 +263,7 @@ export default function DataExplorer() {
               className={loading ? 'animate-spin' : ''}
             />
 
-            Refresh Data
+            {text.refresh}
 
           </button>
 
@@ -245,7 +272,10 @@ export default function DataExplorer() {
         {/* Loading */}
 
         {loading && (
-          <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">
+          <div
+            role="status"
+            className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center"
+          >
 
             <LoaderCircle
               size={44}
@@ -253,7 +283,7 @@ export default function DataExplorer() {
             />
 
             <p className="text-gray-500">
-              Loading agricultural datasets...
+              {text.loading}
             </p>
 
           </div>
@@ -262,7 +292,10 @@ export default function DataExplorer() {
         {/* Error */}
 
         {!loading && error && (
-          <div className="rounded-3xl border border-red-100 bg-white p-12 text-center">
+          <div
+            role="alert"
+            className="rounded-3xl border border-red-100 bg-white p-12 text-center"
+          >
 
             <AlertCircle
               size={48}
@@ -270,18 +303,19 @@ export default function DataExplorer() {
             />
 
             <h2 className="mt-4 text-xl font-bold">
-              Unable to load datasets
+              {text.error}
             </h2>
 
             <p className="mt-3 text-gray-500">
-              {error}
+              {text.errorDescription}
             </p>
 
             <button
+              type="button"
               onClick={refresh}
               className="mt-6 rounded-xl bg-[#123D2B] px-6 py-3 text-white"
             >
-              Try Again
+              {text.retry}
             </button>
 
           </div>
@@ -292,7 +326,7 @@ export default function DataExplorer() {
 
             {/* Overview banner */}
 
-            <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-8 text-white">
+            <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
 
               <Database
                 size={220}
@@ -303,56 +337,32 @@ export default function DataExplorer() {
               <div className="relative z-10">
 
                 <p className="text-xs font-semibold tracking-widest text-[#D9ED92]">
-                  OFFICIAL AGRICULTURAL DATABASE
+                  {text.banner}
                 </p>
 
                 <h2 className="mt-4 text-3xl font-bold">
-                  Explore agricultural information
+                  {text.bannerHeading}
                 </h2>
 
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">
-                  Access structured agricultural records
-                  from the Department of Agriculture,
-                  Sri Lanka.
+                  {text.bannerDescription}
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-10">
+                <div className="mt-7 flex flex-wrap gap-8">
 
-                  <div>
+                  {overviewStats.map((stat, index) => (
+                    <div key={index}>
 
-                    <p className="text-4xl font-bold text-[#D9ED92]">
-                      {datasets.length}
-                    </p>
+                      <p className="text-4xl font-bold text-[#D9ED92]">
+                        {stat.value}
+                      </p>
 
-                    <p className="mt-1 text-xs text-white/70">
-                      Available Datasets
-                    </p>
+                      <p className="mt-1 text-xs text-white/70">
+                        {stat.label}
+                      </p>
 
-                  </div>
-
-                  <div>
-
-                    <p className="text-4xl font-bold text-[#D9ED92]">
-                      {totalRecords}
-                    </p>
-
-                    <p className="mt-1 text-xs text-white/70">
-                      Total Dataset Records
-                    </p>
-
-                  </div>
-
-                  <div>
-
-                    <p className="text-4xl font-bold text-[#D9ED92]">
-                      2
-                    </p>
-
-                    <p className="mt-1 text-xs text-white/70">
-                      Export Formats
-                    </p>
-
-                  </div>
+                    </div>
+                  ))}
 
                 </div>
 
@@ -365,7 +375,7 @@ export default function DataExplorer() {
             <section className="mb-8">
 
               <h2 className="mb-5 text-xl font-bold text-[#123D2B]">
-                Available Datasets
+                {text.availableDatasets}
               </h2>
 
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 2xl:grid-cols-6">
@@ -387,13 +397,13 @@ export default function DataExplorer() {
 
             <section className="min-w-0 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
 
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
 
                 <div className="flex flex-wrap items-center justify-between gap-4">
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
 
-                    <div className="rounded-xl bg-[#E8F0E3] p-3">
+                    <div className="shrink-0 rounded-xl bg-[#E8F0E3] p-3">
 
                       <Database
                         size={24}
@@ -402,14 +412,14 @@ export default function DataExplorer() {
 
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
 
                       <h2 className="text-xl font-bold">
-                        {dataset.name} Dataset
+                        {getDatasetLabels(dataset.id, language).name} {text.dataset}
                       </h2>
 
                       <p className="mt-1 text-sm text-gray-500">
-                        {dataset.description}
+                        {getDatasetLabels(dataset.id, language).description}
                       </p>
 
                     </div>
@@ -417,7 +427,7 @@ export default function DataExplorer() {
                   </div>
 
                   <span className="rounded-full bg-[#E8F0E3] px-4 py-2 text-xs font-semibold text-[#4C956C]">
-                    {dataset.rows.length} records
+                    {dataset.rows.length} {text.records}
                   </span>
 
                 </div>
@@ -426,7 +436,7 @@ export default function DataExplorer() {
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
 
-                  <div className="relative min-w-[200px] flex-1">
+                  <div className="relative min-w-[180px] flex-1">
 
                     <Search
                       size={19}
@@ -435,8 +445,8 @@ export default function DataExplorer() {
 
                     <input
                       type="search"
-                      aria-label="Search dataset"
-                      placeholder={`Search ${dataset.name.toLowerCase()}...`}
+                      aria-label={text.search}
+                      placeholder={text.searchPlaceholder}
                       value={search}
                       onChange={(event) => {
                         setSearch(event.target.value)
@@ -447,7 +457,8 @@ export default function DataExplorer() {
 
                     {search && (
                       <button
-                        aria-label="Clear search"
+                        type="button"
+                        aria-label={text.clearSearch}
                         onClick={() => {
                           setSearch('')
                           setPage(1)
@@ -461,6 +472,7 @@ export default function DataExplorer() {
                   </div>
 
                   <button
+                    type="button"
                     disabled={filteredRows.length === 0}
                     onClick={() =>
                       exportCSV(
@@ -474,11 +486,12 @@ export default function DataExplorer() {
 
                     <Download size={17} />
 
-                    Export CSV
+                    {text.exportCSV}
 
                   </button>
 
                   <button
+                    type="button"
                     disabled={filteredRows.length === 0}
                     onClick={() =>
                       exportJSON(
@@ -491,7 +504,7 @@ export default function DataExplorer() {
 
                     <FileJson size={17} />
 
-                    Export JSON
+                    {text.exportJSON}
 
                   </button>
 
@@ -499,18 +512,21 @@ export default function DataExplorer() {
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
 
-                  <p className="text-sm text-gray-500">
-                    {filteredRows.length} matching records
+                  <p
+                    aria-live="polite"
+                    className="text-sm text-gray-500"
+                  >
+                    {filteredRows.length} {text.matchingRecords}
                   </p>
 
                   <div className="flex items-center gap-3">
 
                     <span className="text-sm text-gray-500">
-                      Rows per page
+                      {text.rowsPerPage}
                     </span>
 
                     <select
-                      aria-label="Rows per page"
+                      aria-label={text.rowsPerPage}
                       value={pageSize}
                       onChange={(event) => {
                         setPageSize(Number(event.target.value))
@@ -544,33 +560,26 @@ export default function DataExplorer() {
 
               {/* Pagination */}
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 p-4 sm:p-6">
 
                 <p className="text-sm text-gray-500">
 
-                  Showing{' '}
-
-                  {filteredRows.length
-                    ? offset + 1
-                    : 0}
-
-                  {' – '}
-
-                  {Math.min(
-                    offset + pageSize,
+                  {text.showing(
+                    filteredRows.length ? offset + 1 : 0,
+                    Math.min(
+                      offset + pageSize,
+                      filteredRows.length
+                    ),
                     filteredRows.length
                   )}
-
-                  {' of '}
-
-                  {filteredRows.length} records
 
                 </p>
 
                 <div className="flex items-center gap-2">
 
                   <button
-                    aria-label="First page"
+                    type="button"
+                    aria-label={text.firstPage}
                     disabled={currentPage === 1}
                     onClick={() => setPage(1)}
                     className={paginationButton}
@@ -579,7 +588,8 @@ export default function DataExplorer() {
                   </button>
 
                   <button
-                    aria-label="Previous page"
+                    type="button"
+                    aria-label={text.previousPage}
                     disabled={currentPage === 1}
                     onClick={() => setPage(currentPage - 1)}
                     className={paginationButton}
@@ -592,7 +602,8 @@ export default function DataExplorer() {
                   </span>
 
                   <button
-                    aria-label="Next page"
+                    type="button"
+                    aria-label={text.nextPage}
                     disabled={currentPage === totalPages}
                     onClick={() => setPage(currentPage + 1)}
                     className={paginationButton}
@@ -601,7 +612,8 @@ export default function DataExplorer() {
                   </button>
 
                   <button
-                    aria-label="Last page"
+                    type="button"
+                    aria-label={text.lastPage}
                     disabled={currentPage === totalPages}
                     onClick={() => setPage(totalPages)}
                     className={paginationButton}
@@ -617,11 +629,11 @@ export default function DataExplorer() {
 
             {/* API endpoint information */}
 
-            <section className="mt-8 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section className="mt-8 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
               <div className="flex items-center gap-3">
 
-                <div className="rounded-xl bg-[#E8F0E3] p-3">
+                <div className="shrink-0 rounded-xl bg-[#E8F0E3] p-3">
 
                   <Code2
                     size={24}
@@ -630,14 +642,14 @@ export default function DataExplorer() {
 
                 </div>
 
-                <div>
+                <div className="min-w-0">
 
                   <h2 className="text-lg font-bold">
-                    API Endpoint Information
+                    {text.endpoint}
                   </h2>
 
                   <p className="mt-1 text-sm text-gray-500">
-                    Official source for the selected dataset
+                    {text.endpointDescription}
                   </p>
 
                 </div>
@@ -655,7 +667,8 @@ export default function DataExplorer() {
                 </code>
 
                 <button
-                  aria-label="Copy API endpoint"
+                  type="button"
+                  aria-label={text.copyEndpoint}
                   onClick={copyEndpoint}
                   className="shrink-0 rounded-lg bg-white/10 p-2 hover:bg-white/20"
                 >
@@ -668,10 +681,21 @@ export default function DataExplorer() {
 
               </div>
 
+              {copied && (
+                <p
+                  role="status"
+                  className="mt-2 text-sm text-green-700"
+                >
+                  {text.copied}
+                </p>
+              )}
+
               {copyError && (
-                <p className="mt-2 text-sm text-red-600">
-                  Unable to copy. Please select and copy
-                  the URL manually.
+                <p
+                  role="alert"
+                  className="mt-2 text-sm text-red-600"
+                >
+                  {text.copyError}
                 </p>
               )}
 
@@ -680,7 +704,7 @@ export default function DataExplorer() {
                 <div className="rounded-xl bg-[#F6F8F2] p-4">
 
                   <p className="text-xs text-gray-500">
-                    Request Method
+                    {text.requestMethod}
                   </p>
 
                   <p className="mt-2 font-semibold">
@@ -692,7 +716,7 @@ export default function DataExplorer() {
                 <div className="rounded-xl bg-[#F6F8F2] p-4">
 
                   <p className="text-xs text-gray-500">
-                    Response Format
+                    {text.responseFormat}
                   </p>
 
                   <p className="mt-2 font-semibold">
@@ -704,7 +728,7 @@ export default function DataExplorer() {
                 <div className="rounded-xl bg-[#F6F8F2] p-4">
 
                   <p className="text-xs text-gray-500">
-                    Loaded Records
+                    {text.loadedRecords}
                   </p>
 
                   <p className="mt-2 font-semibold">
@@ -716,12 +740,7 @@ export default function DataExplorer() {
               </div>
 
               <p className="mt-5 text-sm leading-relaxed text-gray-500">
-                Data is retrieved from the official
-                CROPIX API. Exports contain all matching
-                records from the selected dataset,
-                including records on other pages.
-                Missing information is preserved rather
-                than replaced with estimated values.
+                {text.sourceDescription}
               </p>
 
               <a
@@ -730,7 +749,7 @@ export default function DataExplorer() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-block text-sm font-semibold text-[#4C956C] underline"
               >
-                Visit Official API Documentation
+                {text.documentation}
               </a>
 
             </section>

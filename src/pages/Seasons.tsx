@@ -19,19 +19,28 @@ import {
 import { motion } from 'motion/react'
 
 import useSeasons from '../hooks/useSeasons'
+import useTranslation from '../hooks/useTranslation'
+
 import SeasonCard from '../components/SeasonCard'
 import SeasonCalendar from '../components/SeasonCalendar'
 
 import {
   getSeasonType,
   getSeasonStatus,
-  formatSeasonDate,
   getSeasonDuration,
 } from '../utils/seasonUtils'
+
+import {
+  seasonTranslations,
+  localizeSeasonDate,
+} from '../i18n/seasonTranslations'
 
 const PAGE_SIZE = 9
 
 export default function Seasons() {
+  const { language } = useTranslation()
+  const text = seasonTranslations[language]
+
   const {
     seasons,
     loading,
@@ -45,7 +54,9 @@ export default function Seasons() {
   const [year, setYear] = useState('all')
   const [sort, setSort] = useState('latest')
   const [page, setPage] = useState(1)
-  const [currentTime, setCurrentTime] = useState(() => Date.now())
+
+  const [currentTime, setCurrentTime] =
+    useState(() => Date.now())
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -132,34 +143,34 @@ export default function Seasons() {
 
   const stats = [
     {
-      label: 'Total Seasons',
+      label: text.totalSeasons,
       value: seasons.length,
       icon: CalendarDays,
     },
     {
-      label: 'Maha Seasons',
+      label: text.mahaSeasons,
       value: mahaSeasons.length,
       icon: CloudRain,
     },
     {
-      label: 'Yala Seasons',
+      label: text.yalaSeasons,
       value: yalaSeasons.length,
       icon: Sun,
     },
     {
-      label: 'Active Seasons',
+      label: text.activeSeasons,
       value: activeSeasons.length,
       icon: Activity,
     },
   ]
 
   const selectClass =
-    'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#4C956C]'
+    'w-full min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#4C956C]'
 
   return (
     <main className="min-h-screen bg-[#F6F8F2]">
 
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
 
         {/* Page header */}
 
@@ -170,24 +181,24 @@ export default function Seasons() {
           className="mb-8 flex flex-wrap items-center justify-between gap-5"
         >
 
-          <div>
+          <div className="min-w-0">
 
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#4C956C]">
-              AGRICULTURAL INTELLIGENCE
+            <p className="mb-3 text-xs font-semibold tracking-wider text-[#4C956C]">
+              {text.tagline}
             </p>
 
             <h1 className="text-4xl font-bold text-[#123D2B] md:text-5xl">
-              Seasonal Intelligence
+              {text.heading}
             </h1>
 
-            <p className="mt-3 text-gray-500">
-              Explore Sri Lanka's agricultural seasons,
-              cultivation periods and annual calendar.
+            <p className="mt-3 max-w-2xl leading-relaxed text-gray-500">
+              {text.description}
             </p>
 
           </div>
 
           <button
+            type="button"
             onClick={refresh}
             disabled={loading}
             className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
@@ -197,7 +208,8 @@ export default function Seasons() {
               className={loading ? 'animate-spin' : ''}
             />
 
-            Refresh Data
+            {text.refresh}
+
           </button>
 
         </motion.div>
@@ -205,7 +217,10 @@ export default function Seasons() {
         {/* Loading state */}
 
         {loading && (
-          <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">
+          <div
+            role="status"
+            className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center"
+          >
 
             <LoaderCircle
               size={42}
@@ -213,7 +228,7 @@ export default function Seasons() {
             />
 
             <p className="text-gray-500">
-              Loading agricultural seasons...
+              {text.loading}
             </p>
 
           </div>
@@ -222,7 +237,10 @@ export default function Seasons() {
         {/* Error state */}
 
         {!loading && error && (
-          <div className="rounded-3xl border border-red-100 bg-white p-12 text-center">
+          <div
+            role="alert"
+            className="rounded-3xl border border-red-100 bg-white p-12 text-center"
+          >
 
             <AlertCircle
               size={48}
@@ -230,18 +248,19 @@ export default function Seasons() {
             />
 
             <h2 className="mt-4 text-xl font-bold">
-              Unable to load seasons
+              {text.error}
             </h2>
 
             <p className="mt-2 text-gray-500">
-              {error}
+              {text.errorDescription}
             </p>
 
             <button
+              type="button"
               onClick={refresh}
               className="mt-5 rounded-xl bg-[#123D2B] px-6 py-3 text-white"
             >
-              Try Again
+              {text.retry}
             </button>
 
           </div>
@@ -259,7 +278,7 @@ export default function Seasons() {
 
                 return (
                   <motion.div
-                    key={stat.label}
+                    key={index}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -312,9 +331,9 @@ export default function Seasons() {
                   )
                 )
 
-                const progress = Math.round(
-                  (elapsed / duration) * 100
-                )
+                const progress = duration > 0
+                  ? Math.round((elapsed / duration) * 100)
+                  : 0
 
                 return (
                   <motion.div
@@ -334,9 +353,9 @@ export default function Seasons() {
 
                       <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-[#D9ED92]">
 
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-[#D9ED92]" />
+                        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#D9ED92]" />
 
-                        CURRENT AGRICULTURAL SEASON
+                        {text.currentSeason}
 
                       </span>
 
@@ -345,16 +364,26 @@ export default function Seasons() {
                       </h2>
 
                       <p className="mt-3 text-white/70">
-                        {formatSeasonDate(season.startDate)}
+
+                        {localizeSeasonDate(
+                          season.startDate,
+                          language
+                        )}
+
                         {' — '}
-                        {formatSeasonDate(season.endDate)}
+
+                        {localizeSeasonDate(
+                          season.endDate,
+                          language
+                        )}
+
                       </p>
 
                       <div className="mt-8 max-w-2xl">
 
-                        <div className="mb-3 flex justify-between text-sm">
+                        <div className="mb-3 flex justify-between gap-3 text-sm">
 
-                          <span>Season Progress</span>
+                          <span>{text.progress}</span>
 
                           <span className="font-semibold text-[#D9ED92]">
                             {progress}%
@@ -362,7 +391,14 @@ export default function Seasons() {
 
                         </div>
 
-                        <div className="h-3 overflow-hidden rounded-full bg-white/15">
+                        <div
+                          role="progressbar"
+                          aria-label={text.progress}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={progress}
+                          className="h-3 overflow-hidden rounded-full bg-white/15"
+                        >
 
                           <motion.div
                             initial={{ width: 0 }}
@@ -376,7 +412,7 @@ export default function Seasons() {
                         </div>
 
                         <p className="mt-3 text-sm text-white/60">
-                          {elapsed} of {duration} days elapsed
+                          {text.elapsed(elapsed, duration)}
                         </p>
 
                       </div>
@@ -391,12 +427,11 @@ export default function Seasons() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-6">
 
                   <p className="font-semibold">
-                    No active agricultural season
+                    {text.noActive}
                   </p>
 
                   <p className="mt-2 text-sm text-gray-500">
-                    No season in the available API records
-                    covers today's date.
+                    {text.noActiveDescription}
                   </p>
 
                 </div>
@@ -404,7 +439,7 @@ export default function Seasons() {
 
             </section>
 
-            {/* Calendar */}
+            {/* Agricultural calendar */}
 
             <SeasonCalendar seasons={seasons} />
 
@@ -413,14 +448,12 @@ export default function Seasons() {
             <section className="mt-10">
 
               <h2 className="text-2xl font-bold text-[#123D2B]">
-                Explore Agricultural Seasons
+                {text.explorer}
               </h2>
 
               <p className="mt-2 text-sm text-gray-500">
-                Search, filter and compare seasonal records.
+                {text.explorerDescription}
               </p>
-
-              {/* Search and filters */}
 
               <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
 
@@ -433,8 +466,8 @@ export default function Seasons() {
 
                   <input
                     type="search"
-                    aria-label="Search seasons"
-                    placeholder="Search by season name, code or year..."
+                    aria-label={text.search}
+                    placeholder={text.searchPlaceholder}
                     value={search}
                     onChange={(event) => {
                       setSearch(event.target.value)
@@ -448,7 +481,7 @@ export default function Seasons() {
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                   <select
-                    aria-label="Season type"
+                    aria-label={text.seasonType}
                     value={type}
                     onChange={(event) => {
                       setType(event.target.value)
@@ -456,13 +489,23 @@ export default function Seasons() {
                     }}
                     className={selectClass}
                   >
-                    <option value="all">All Season Types</option>
-                    <option value="Maha">Maha</option>
-                    <option value="Yala">Yala</option>
+
+                    <option value="all">
+                      {text.allTypes}
+                    </option>
+
+                    <option value="Maha">
+                      {text.maha}
+                    </option>
+
+                    <option value="Yala">
+                      {text.yala}
+                    </option>
+
                   </select>
 
                   <select
-                    aria-label="Season status"
+                    aria-label={text.status}
                     value={status}
                     onChange={(event) => {
                       setStatus(event.target.value)
@@ -470,14 +513,27 @@ export default function Seasons() {
                     }}
                     className={selectClass}
                   >
-                    <option value="all">All Statuses</option>
-                    <option value="Active">Active</option>
-                    <option value="Upcoming">Upcoming</option>
-                    <option value="Completed">Completed</option>
+
+                    <option value="all">
+                      {text.allStatuses}
+                    </option>
+
+                    <option value="Active">
+                      {text.active}
+                    </option>
+
+                    <option value="Upcoming">
+                      {text.upcoming}
+                    </option>
+
+                    <option value="Completed">
+                      {text.completed}
+                    </option>
+
                   </select>
 
                   <select
-                    aria-label="Starting year"
+                    aria-label={text.year}
                     value={year}
                     onChange={(event) => {
                       setYear(event.target.value)
@@ -485,7 +541,10 @@ export default function Seasons() {
                     }}
                     className={selectClass}
                   >
-                    <option value="all">All Years</option>
+
+                    <option value="all">
+                      {text.allYears}
+                    </option>
 
                     {years.map((item) => (
                       <option key={item} value={item}>
@@ -496,7 +555,7 @@ export default function Seasons() {
                   </select>
 
                   <select
-                    aria-label="Sort seasons"
+                    aria-label={text.sort}
                     value={sort}
                     onChange={(event) => {
                       setSort(event.target.value)
@@ -504,29 +563,35 @@ export default function Seasons() {
                     }}
                     className={selectClass}
                   >
+
                     <option value="latest">
-                      Latest Year First
+                      {text.latest}
                     </option>
 
                     <option value="oldest">
-                      Oldest Year First
+                      {text.oldest}
                     </option>
+
                   </select>
 
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
 
-                  <p className="text-sm text-gray-500">
-                    {filteredSeasons.length} seasons found
+                  <p
+                    aria-live="polite"
+                    className="text-sm text-gray-500"
+                  >
+                    {text.found(filteredSeasons.length)}
                   </p>
 
                   <button
+                    type="button"
                     onClick={resetFilters}
                     className="flex items-center gap-2 text-sm font-medium text-[#4C956C] hover:text-[#123D2B]"
                   >
                     <X size={16} />
-                    Reset Filters
+                    {text.reset}
                   </button>
 
                 </div>
@@ -557,18 +622,19 @@ export default function Seasons() {
                   />
 
                   <h3 className="mt-4 text-xl font-semibold">
-                    No seasons found
+                    {text.empty}
                   </h3>
 
                   <p className="mt-2 text-gray-500">
-                    Try changing your search or filters.
+                    {text.emptyDescription}
                   </p>
 
                   <button
+                    type="button"
                     onClick={resetFilters}
                     className="mt-5 rounded-xl bg-[#123D2B] px-5 py-3 text-sm text-white"
                   >
-                    Reset Filters
+                    {text.reset}
                   </button>
 
                 </div>
@@ -580,7 +646,8 @@ export default function Seasons() {
                 <div className="mt-8 flex items-center justify-center gap-4">
 
                   <button
-                    aria-label="Previous page"
+                    type="button"
+                    aria-label={text.previous}
                     disabled={currentPage === 1}
                     onClick={() => setPage(currentPage - 1)}
                     className="rounded-xl border border-gray-200 bg-white p-3 hover:bg-gray-50 disabled:opacity-40"
@@ -588,12 +655,13 @@ export default function Seasons() {
                     <ChevronLeft size={20} />
                   </button>
 
-                  <span className="text-sm font-medium">
-                    Page {currentPage} of {totalPages}
+                  <span className="text-center text-sm font-medium">
+                    {text.page(currentPage, totalPages)}
                   </span>
 
                   <button
-                    aria-label="Next page"
+                    type="button"
+                    aria-label={text.next}
                     disabled={currentPage === totalPages}
                     onClick={() => setPage(currentPage + 1)}
                     className="rounded-xl border border-gray-200 bg-white p-3 hover:bg-gray-50 disabled:opacity-40"
@@ -606,7 +674,7 @@ export default function Seasons() {
 
             </section>
 
-            {/* Official source */}
+            {/* Official data source */}
 
             <div className="mt-10 rounded-2xl bg-[#E8F0E3] p-6">
 
@@ -614,23 +682,17 @@ export default function Seasons() {
 
                 <Database
                   size={20}
-                  className="text-[#4C956C]"
+                  className="shrink-0 text-[#4C956C]"
                 />
 
                 <h3 className="font-semibold text-[#123D2B]">
-                  Official Agricultural Data
+                  {text.source}
                 </h3>
 
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                Season records are retrieved from the
-                Department of Agriculture, Sri Lanka,
-                through the CROPIX API. Active season
-                status and progress are calculated using
-                the supplied start and end dates.
-                These records are not crop-specific
-                planting recommendations.
+                {text.sourceDescription}
               </p>
 
               <a
@@ -639,7 +701,7 @@ export default function Seasons() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-block text-sm font-semibold text-[#4C956C] underline"
               >
-                Visit Official API Portal
+                {text.visitPortal}
               </a>
 
             </div>

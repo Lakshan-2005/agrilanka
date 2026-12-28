@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 
 import {
   Sprout,
@@ -33,6 +33,7 @@ import {
 } from 'recharts'
 
 import useAnalytics from '../hooks/useAnalytics'
+import useTranslation from '../hooks/useTranslation'
 
 import AnalyticsStatCard from '../components/AnalyticsStatCard'
 import ChartCard from '../components/ChartCard'
@@ -48,14 +49,32 @@ import {
   getCropDataCompleteness,
 } from '../utils/analyticsUtils'
 
+import {
+  analyticsTranslations,
+} from '../i18n/analyticsTranslations'
+
+import {
+  seasonTranslations,
+  localizeSeasonType,
+  localizeSeasonStatus,
+} from '../i18n/seasonTranslations'
+
+import { localizeAnalyticsLabel } from '../i18n/analyticsLabels'
+
 const tooltipStyle = {
   borderRadius: '12px',
   border: '1px solid #E5E7EB',
   backgroundColor: '#FFFFFF',
   fontSize: '13px',
+  color: '#123D2B',
 }
 
 export default function Analytics() {
+  const { language } = useTranslation()
+
+  const text = analyticsTranslations[language]
+  const seasonText = seasonTranslations[language]
+
   const {
     crops,
     categories,
@@ -114,6 +133,25 @@ export default function Analytics() {
     [crops]
   )
 
+  const localizedSeasonData = seasonData.map(
+    (item) => ({
+      ...item,
+      name: item.name === 'Other' ? localizeAnalyticsLabel(item.name, language) : localizeSeasonType(
+        item.name,
+        language
+      ),
+    })
+  )
+
+  const localizedSeasonStatuses =
+    seasonStatuses.map((item) => ({
+      ...item,
+      name: localizeSeasonStatus(
+        item.name,
+        language
+      ),
+    }))
+
   const currentYear = new Date().getFullYear()
 
   const filteredAnnualSeasons =
@@ -133,54 +171,54 @@ export default function Analytics() {
 
   const coverageData = [
     {
-      name: 'Crops',
+      name: text.crops,
       value: crops.length,
     },
     {
-      name: 'Seasons',
+      name: text.seasons,
       value: seasons.length,
     },
     {
-      name: 'Districts',
+      name: text.districts,
       value: districts.length,
     },
     {
-      name: 'Provinces',
+      name: text.provinces,
       value: provinces.length,
     },
     {
-      name: 'Subcategories',
+      name: text.subcategories,
       value: subCategories.length,
     },
     {
-      name: 'Categories',
+      name: text.categories,
       value: categories.length,
     },
   ]
 
   const stats = [
     {
-      title: 'Total Crops',
+      title: text.totalCrops,
       value: crops.length,
-      description: 'Registered agricultural crops',
+      description: text.cropsDescription,
       icon: Sprout,
     },
     {
-      title: 'Crop Categories',
+      title: text.cropCategories,
       value: categories.length,
-      description: 'Agricultural crop classifications',
+      description: text.categoriesDescription,
       icon: Layers,
     },
     {
-      title: 'Districts',
+      title: text.districts,
       value: districts.length,
-      description: 'Administrative district coverage',
+      description: text.districtsDescription,
       icon: MapPin,
     },
     {
-      title: 'Agricultural Seasons',
+      title: text.agriculturalSeasons,
       value: seasons.length,
-      description: 'Historical and scheduled seasons',
+      description: text.seasonsDescription,
       icon: CalendarDays,
     },
   ]
@@ -225,13 +263,16 @@ export default function Analytics() {
     link.click()
     link.remove()
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    setTimeout(
+      () => URL.revokeObjectURL(url),
+      1000
+    )
   }
 
   return (
     <main className="min-h-screen bg-[#F6F8F2]">
 
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
 
         {/* Page header */}
 
@@ -241,19 +282,18 @@ export default function Analytics() {
           className="mb-8 flex flex-wrap items-center justify-between gap-5"
         >
 
-          <div>
+          <div className="min-w-0">
 
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#4C956C]">
-              AGRICULTURAL DATA ANALYTICS
+            <p className="mb-3 text-xs font-semibold tracking-wider text-[#4C956C]">
+              {text.tagline}
             </p>
 
             <h1 className="text-4xl font-bold text-[#123D2B] md:text-5xl">
-              Advanced Analytics
+              {text.heading}
             </h1>
 
-            <p className="mt-3 text-gray-500">
-              Discover insights from Sri Lanka's
-              agricultural data ecosystem.
+            <p className="mt-3 max-w-2xl leading-relaxed text-gray-500">
+              {text.description}
             </p>
 
           </div>
@@ -261,6 +301,7 @@ export default function Analytics() {
           <div className="flex flex-wrap gap-3">
 
             <button
+              type="button"
               onClick={refresh}
               disabled={loading}
               className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
@@ -271,11 +312,12 @@ export default function Analytics() {
                 className={loading ? 'animate-spin' : ''}
               />
 
-              Refresh
+              {text.refresh}
 
             </button>
 
             <button
+              type="button"
               onClick={downloadReport}
               disabled={loading || Boolean(error)}
               className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 text-sm font-medium text-white hover:bg-[#286447] disabled:opacity-50"
@@ -283,7 +325,7 @@ export default function Analytics() {
 
               <Download size={17} />
 
-              Export Report
+              {text.exportReport}
 
             </button>
 
@@ -294,7 +336,10 @@ export default function Analytics() {
         {/* Loading state */}
 
         {loading && (
-          <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">
+          <div
+            role="status"
+            className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center"
+          >
 
             <LoaderCircle
               size={44}
@@ -302,7 +347,7 @@ export default function Analytics() {
             />
 
             <p className="text-gray-500">
-              Preparing agricultural analytics...
+              {text.loading}
             </p>
 
           </div>
@@ -311,7 +356,10 @@ export default function Analytics() {
         {/* Error state */}
 
         {!loading && error && (
-          <div className="rounded-3xl border border-red-100 bg-white p-12 text-center">
+          <div
+            role="alert"
+            className="rounded-3xl border border-red-100 bg-white p-12 text-center"
+          >
 
             <AlertCircle
               size={48}
@@ -319,18 +367,19 @@ export default function Analytics() {
             />
 
             <h2 className="mt-4 text-xl font-bold">
-              Unable to load analytics
+              {text.error}
             </h2>
 
             <p className="mt-3 text-gray-500">
-              {error}
+              {text.errorDescription}
             </p>
 
             <button
+              type="button"
               onClick={refresh}
               className="mt-6 rounded-xl bg-[#123D2B] px-6 py-3 text-white"
             >
-              Try Again
+              {text.retry}
             </button>
 
           </div>
@@ -345,7 +394,7 @@ export default function Analytics() {
 
               {stats.map((stat, index) => (
                 <AnalyticsStatCard
-                  key={stat.title}
+                  key={index}
                   {...stat}
                   index={index}
                 />
@@ -366,54 +415,58 @@ export default function Analytics() {
               <div className="relative z-10">
 
                 <p className="text-xs font-semibold tracking-widest text-[#D9ED92]">
-                  AGRICULTURAL DATA OVERVIEW
+                  {text.overview}
                 </p>
 
                 <h2 className="mt-4 text-3xl font-bold">
-                  Data-driven agricultural insights
+                  {text.overviewHeading}
                 </h2>
 
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/70">
-                  Explore crop classifications,
-                  geographical coverage and agricultural
-                  season records from the official
-                  Department of Agriculture API.
+                  {text.overviewDescription}
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-8">
 
                   <div>
+
                     <p className="text-3xl font-bold text-[#D9ED92]">
                       {provinces.length}
                     </p>
 
                     <p className="mt-1 text-xs text-white/70">
-                      Provinces
+                      {text.provinces}
                     </p>
+
                   </div>
 
                   <div>
+
                     <p className="text-3xl font-bold text-[#D9ED92]">
                       {subCategories.length}
                     </p>
 
                     <p className="mt-1 text-xs text-white/70">
-                      Crop Subcategories
+                      {text.cropSubcategories}
                     </p>
+
                   </div>
 
                   <div>
+
                     <p className="text-3xl font-bold text-[#D9ED92]">
                       {
                         seasonStatuses.find(
-                          (item) => item.name === 'Active'
+                          (item) =>
+                            item.name === 'Active'
                         )?.value || 0
                       }
                     </p>
 
                     <p className="mt-1 text-xs text-white/70">
-                      Active Seasons
+                      {text.activeSeasons}
                     </p>
+
                   </div>
 
                 </div>
@@ -427,8 +480,8 @@ export default function Analytics() {
             <div className="grid gap-6 xl:grid-cols-2">
 
               <ChartCard
-                title="Crop Category Distribution"
-                description="Number of crops in each agricultural category"
+                title={text.categoryDistribution}
+                description={text.categoryDistributionDescription}
                 icon={ChartColumn}
               >
 
@@ -438,7 +491,7 @@ export default function Analytics() {
                 >
 
                   <BarChart
-                    data={cropCategories}
+                    data={cropCategories.map((item) => ({ ...item, name: localizeAnalyticsLabel(item.name, language) }))}
                     layout="vertical"
                     margin={{
                       top: 10,
@@ -475,20 +528,22 @@ export default function Analytics() {
 
                     <Bar
                       dataKey="value"
-                      name="Crops"
+                      name={text.crops}
                       radius={[0, 6, 6, 0]}
                     >
 
-                      {cropCategories.map((item, index) => (
-                        <Cell
-                          key={item.name}
-                          fill={
-                            CHART_COLORS[
-                              index % CHART_COLORS.length
-                            ]
-                          }
-                        />
-                      ))}
+                      {cropCategories.map(
+                        (item, index) => (
+                          <Cell
+                            key={localizeAnalyticsLabel(item.name, language)}
+                            fill={
+                              CHART_COLORS[
+                                index % CHART_COLORS.length
+                              ]
+                            }
+                          />
+                        )
+                      )}
 
                     </Bar>
 
@@ -498,9 +553,11 @@ export default function Analytics() {
 
               </ChartCard>
 
+              {/* Crop type distribution */}
+
               <ChartCard
-                title="Crop Type Distribution"
-                description="Breakdown by agricultural crop type"
+                title={text.typeDistribution}
+                description={text.typeDistributionDescription}
                 icon={ChartPie}
               >
 
@@ -512,7 +569,7 @@ export default function Analytics() {
                   <PieChart>
 
                     <Pie
-                      data={cropTypes}
+                      data={cropTypes.map((item) => ({ ...item, name: localizeAnalyticsLabel(item.name, language) }))}
                       dataKey="value"
                       nameKey="name"
                       innerRadius={65}
@@ -520,16 +577,18 @@ export default function Analytics() {
                       paddingAngle={3}
                     >
 
-                      {cropTypes.map((item, index) => (
-                        <Cell
-                          key={item.name}
-                          fill={
-                            CHART_COLORS[
-                              index % CHART_COLORS.length
-                            ]
-                          }
-                        />
-                      ))}
+                      {cropTypes.map(
+                        (item, index) => (
+                          <Cell
+                            key={localizeAnalyticsLabel(item.name, language)}
+                            fill={
+                              CHART_COLORS[
+                                index % CHART_COLORS.length
+                              ]
+                            }
+                          />
+                        )
+                      )}
 
                     </Pie>
 
@@ -550,11 +609,11 @@ export default function Analytics() {
 
               </ChartCard>
 
-              {/* Geography analytics */}
+              {/* Regional distribution */}
 
               <ChartCard
-                title="Regional Distribution"
-                description="Administrative districts by province"
+                title={text.regionalDistribution}
+                description={text.regionalDistributionDescription}
                 icon={MapPin}
               >
 
@@ -596,7 +655,7 @@ export default function Analytics() {
 
                     <Bar
                       dataKey="value"
-                      name="Districts"
+                      name={text.districts}
                       fill="#4C956C"
                       radius={[0, 6, 6, 0]}
                     />
@@ -607,11 +666,11 @@ export default function Analytics() {
 
               </ChartCard>
 
-              {/* Season distribution */}
+              {/* Agricultural season distribution */}
 
               <ChartCard
-                title="Agricultural Season Distribution"
-                description="Maha and Yala season records"
+                title={text.seasonDistribution}
+                description={text.seasonDistributionDescription}
                 icon={CalendarDays}
               >
 
@@ -623,7 +682,7 @@ export default function Analytics() {
                   <PieChart>
 
                     <Pie
-                      data={seasonData}
+                      data={localizedSeasonData}
                       dataKey="value"
                       nameKey="name"
                       innerRadius={65}
@@ -633,7 +692,7 @@ export default function Analytics() {
 
                       {seasonData.map((item) => (
                         <Cell
-                          key={item.name}
+                          key={localizeAnalyticsLabel(item.name, language)}
                           fill={
                             item.name === 'Maha'
                               ? '#4C956C'
@@ -650,7 +709,12 @@ export default function Analytics() {
                       contentStyle={tooltipStyle}
                     />
 
-                    <Legend iconType="circle" />
+                    <Legend
+                      iconType="circle"
+                      wrapperStyle={{
+                        fontSize: '12px',
+                      }}
+                    />
 
                   </PieChart>
 
@@ -665,32 +729,32 @@ export default function Analytics() {
             <div className="mt-6">
 
               <ChartCard
-                title="Annual Agricultural Season Records"
-                description="Number of Maha and Yala seasons by starting year"
+                title={text.annualRecords}
+                description={text.annualRecordsDescription}
                 icon={ChartNoAxesCombined}
               >
 
                 <div className="mb-6 flex justify-end">
 
                   <select
-                    aria-label="Season year range"
+                    aria-label={text.yearRange}
                     value={yearRange}
                     onChange={(event) =>
                       setYearRange(event.target.value)
                     }
-                    className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#4C956C]"
+                    className="max-w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#4C956C]"
                   >
 
                     <option value="all">
-                      All Years
+                      {text.allYears}
                     </option>
 
                     <option value="historical">
-                      Previous Years
+                      {text.previousYears}
                     </option>
 
                     <option value="future">
-                      Current and Future Years
+                      {text.futureYears}
                     </option>
 
                   </select>
@@ -727,16 +791,23 @@ export default function Analytics() {
                       contentStyle={tooltipStyle}
                     />
 
-                    <Legend iconType="circle" />
+                    <Legend
+                      iconType="circle"
+                      wrapperStyle={{
+                        fontSize: '12px',
+                      }}
+                    />
 
                     <Bar
                       dataKey="Maha"
+                      name={seasonText.maha}
                       fill="#4C956C"
                       radius={[4, 4, 0, 0]}
                     />
 
                     <Bar
                       dataKey="Yala"
+                      name={seasonText.yala}
                       fill="#E7B75B"
                       radius={[4, 4, 0, 0]}
                     />
@@ -754,8 +825,8 @@ export default function Analytics() {
             <div className="mt-6 grid gap-6 xl:grid-cols-2">
 
               <ChartCard
-                title="Agricultural Data Coverage"
-                description="Available records across API datasets"
+                title={text.coverage}
+                description={text.coverageDescription}
                 icon={Database}
               >
 
@@ -785,7 +856,7 @@ export default function Analytics() {
                     <YAxis
                       type="category"
                       dataKey="name"
-                      width={100}
+                      width={language === 'en' ? 100 : 135}
                       tick={{ fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
@@ -797,20 +868,22 @@ export default function Analytics() {
 
                     <Bar
                       dataKey="value"
-                      name="Records"
+                      name={text.records}
                       radius={[0, 6, 6, 0]}
                     >
 
-                      {coverageData.map((item, index) => (
-                        <Cell
-                          key={item.name}
-                          fill={
-                            CHART_COLORS[
-                              index % CHART_COLORS.length
-                            ]
-                          }
-                        />
-                      ))}
+                      {coverageData.map(
+                        (item, index) => (
+                          <Cell
+                            key={localizeAnalyticsLabel(item.name, language)}
+                            fill={
+                              CHART_COLORS[
+                                index % CHART_COLORS.length
+                              ]
+                            }
+                          />
+                        )
+                      )}
 
                     </Bar>
 
@@ -820,9 +893,11 @@ export default function Analytics() {
 
               </ChartCard>
 
+              {/* Season status overview */}
+
               <ChartCard
-                title="Season Status Overview"
-                description="Completed, active and upcoming season records"
+                title={text.statusOverview}
+                description={text.statusDescription}
                 icon={Activity}
               >
 
@@ -834,7 +909,7 @@ export default function Analytics() {
                   <PieChart>
 
                     <Pie
-                      data={seasonStatuses}
+                      data={localizedSeasonStatuses}
                       dataKey="value"
                       nameKey="name"
                       innerRadius={65}
@@ -842,15 +917,15 @@ export default function Analytics() {
                       paddingAngle={3}
                     >
 
-                      {seasonStatuses.map((item, index) => (
+                      {seasonStatuses.map((item) => (
                         <Cell
-                          key={item.name}
+                          key={localizeAnalyticsLabel(item.name, language)}
                           fill={
-                            [
-                              '#94A3B8',
-                              '#4C956C',
-                              '#E7B75B',
-                            ][index]
+                            item.name === 'Active'
+                              ? '#4C956C'
+                              : item.name === 'Upcoming'
+                                ? '#E7B75B'
+                                : '#94A3B8'
                           }
                         />
                       ))}
@@ -861,7 +936,12 @@ export default function Analytics() {
                       contentStyle={tooltipStyle}
                     />
 
-                    <Legend iconType="circle" />
+                    <Legend
+                      iconType="circle"
+                      wrapperStyle={{
+                        fontSize: '12px',
+                      }}
+                    />
 
                   </PieChart>
 
@@ -871,38 +951,42 @@ export default function Analytics() {
 
             </div>
 
-            {/* Data completeness */}
+            {/* Crop data completeness */}
 
             <div className="mt-6">
 
               <ChartCard
-                title="Crop Data Completeness"
-                description="Percentage of crop records containing each information field"
+                title={text.completeness}
+                description={text.completenessDescription}
                 icon={Database}
               >
 
                 <div className="space-y-6">
 
                   {completeness.map((item) => (
-                    <div key={item.name}>
+                    <div key={localizeAnalyticsLabel(item.name, language)}>
 
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
 
                         <span className="text-sm font-medium text-[#123D2B]">
-                          {item.name}
+                          {localizeAnalyticsLabel(item.name, language)}
                         </span>
 
                         <span className="text-xs text-gray-500">
+
                           {item.available} / {crops.length}
-                          {' — '}
+
+                          {' â€” '}
+
                           {item.percentage}%
+
                         </span>
 
                       </div>
 
                       <div
                         role="progressbar"
-                        aria-label={item.name}
+                        aria-label={localizeAnalyticsLabel(item.name, language)}
                         aria-valuenow={item.percentage}
                         aria-valuemin={0}
                         aria-valuemax={100}
@@ -929,7 +1013,7 @@ export default function Analytics() {
 
             </div>
 
-            {/* Source information */}
+            {/* Official source information */}
 
             <section className="mt-8 rounded-2xl bg-[#E8F0E3] p-6">
 
@@ -937,26 +1021,17 @@ export default function Analytics() {
 
                 <Database
                   size={22}
-                  className="text-[#4C956C]"
+                  className="shrink-0 text-[#4C956C]"
                 />
 
                 <h3 className="font-bold text-[#123D2B]">
-                  Data Source & Methodology
+                  {text.source}
                 </h3>
 
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                All statistics are calculated from
-                agricultural records retrieved through
-                the official CROPIX API provided by
-                the Department of Agriculture,
-                Sri Lanka. These visualizations describe
-                available records and classifications,
-                not agricultural production volumes,
-                crop yields or economic performance.
-                Data completeness measures field
-                availability, not accuracy.
+                {text.sourceDescription}
               </p>
 
               <a
@@ -965,7 +1040,7 @@ export default function Analytics() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-block text-sm font-semibold text-[#4C956C] underline"
               >
-                Visit Official API Portal
+                {text.visitPortal}
               </a>
 
             </section>

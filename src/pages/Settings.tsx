@@ -6,6 +6,7 @@ import {
   Sun,
   Moon,
   Monitor,
+  Globe,
   SlidersHorizontal,
   Database,
   ShieldCheck,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react'
 
 import useSettings from '../hooks/useSettings'
+import useTranslation from '../hooks/useTranslation'
 
 import SettingsSection from '../components/SettingsSection'
 import ToggleSwitch from '../components/ToggleSwitch'
@@ -28,29 +30,33 @@ import {
 
 import type {
   Theme,
+  Language,
   UserSettings,
 } from '../types/settings'
 
-const themes = [
+import {
+  settingsTranslations,
+} from '../i18n/settingsTranslations'
+
+const languages = [
   {
-    id: 'light' as Theme,
-    name: 'Light',
-    description: 'Clean and bright workspace',
-    icon: Sun,
+    id: 'en' as Language,
+    name: 'English',
+    nativeName: 'English',
   },
   {
-    id: 'dark' as Theme,
-    name: 'Dark',
-    description: 'Comfortable low-light workspace',
-    icon: Moon,
+    id: 'si' as Language,
+    name: 'Sinhala',
+    nativeName: 'සිංහල',
   },
   {
-    id: 'system' as Theme,
-    name: 'System',
-    description: 'Follow your device preferences',
-    icon: Monitor,
+    id: 'ta' as Language,
+    name: 'Tamil',
+    nativeName: 'தமிழ்',
   },
 ]
+
+type DisplaySettings = Omit<UserSettings, 'language'>
 
 export default function Settings() {
   const {
@@ -58,71 +64,119 @@ export default function Settings() {
     updateSettings,
   } = useSettings()
 
-  const [draft, setDraft] =
-    useState<UserSettings>({ ...settings })
+  const { language } = useTranslation()
 
-  const [message, setMessage] = useState('')
-  const [failed, setFailed] = useState(false)
+  const text = settingsTranslations[language]
+
+  const [draft, setDraft] = useState<DisplaySettings>({
+    theme: settings.theme,
+    animations: settings.animations,
+    rowsPerPage: settings.rowsPerPage,
+  })
+
+  const [message, setMessage] =
+    useState<'saved' | 'saveError' | null>(null)
 
   const hasChanges =
-    JSON.stringify(draft) !== JSON.stringify(settings)
+    draft.theme !== settings.theme ||
+    draft.animations !== settings.animations ||
+    draft.rowsPerPage !== settings.rowsPerPage
 
-  function updateDraft<K extends keyof UserSettings>(
+  const themes = [
+    {
+      id: 'light' as Theme,
+      name: text.light,
+      description: text.lightDescription,
+      icon: Sun,
+    },
+    {
+      id: 'dark' as Theme,
+      name: text.dark,
+      description: text.darkDescription,
+      icon: Moon,
+    },
+    {
+      id: 'system' as Theme,
+      name: text.system,
+      description: text.systemDescription,
+      icon: Monitor,
+    },
+  ]
+
+  function updateDraft<K extends keyof DisplaySettings>(
     key: K,
-    value: UserSettings[K]
+    value: DisplaySettings[K]
   ) {
     setDraft((previous) => ({
       ...previous,
       [key]: value,
     }))
 
-    setMessage('')
-    setFailed(false)
+    setMessage(null)
+  }
+
+  function handleLanguage(nextLanguage: Language) {
+    try {
+      updateSettings({
+        ...settings,
+        language: nextLanguage,
+      })
+
+      setMessage('saved')
+    } catch {
+      setMessage('saveError')
+    }
   }
 
   function handleSave() {
     try {
-      updateSettings(draft)
-      setFailed(false)
-      setMessage('Your preferences have been saved successfully.')
+      updateSettings({
+        ...settings,
+        ...draft,
+      })
+
+      setMessage('saved')
     } catch {
-      setFailed(true)
-      setMessage('Unable to save preferences. Please check browser storage permissions.')
+      setMessage('saveError')
     }
   }
 
   function handleReset() {
-    setDraft({ ...DEFAULT_SETTINGS })
-    setMessage('')
-    setFailed(false)
+    setDraft({
+      theme: DEFAULT_SETTINGS.theme,
+      animations: DEFAULT_SETTINGS.animations,
+      rowsPerPage: DEFAULT_SETTINGS.rowsPerPage,
+    })
+
+    setMessage(null)
   }
 
   return (
     <main className="min-h-screen bg-[#F6F8F2]">
 
-      <div className="mx-auto max-w-6xl px-6 py-10">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 
         {/* Header */}
 
         <div className="mb-8">
 
-          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#4C956C]">
-            WORKSPACE PREFERENCES
+          <p className="mb-3 text-xs font-semibold tracking-wider text-[#4C956C]">
+            {text.tagline}
           </p>
 
           <h1 className="text-4xl font-bold text-[#123D2B] md:text-5xl">
-            Settings
+            {text.heading}
           </h1>
 
-          <p className="mt-3 text-gray-500">
-            Customize your AgriLanka experience.
+          <p className="mt-3 leading-relaxed text-gray-500">
+            {text.description}
           </p>
 
         </div>
 
         {/* Banner */}
 
-        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-8 text-white">
+        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
 
           <SettingsIcon
             size={210}
@@ -133,18 +187,15 @@ export default function Settings() {
           <div className="relative z-10">
 
             <p className="text-xs font-semibold tracking-widest text-[#D9ED92]">
-              PERSONALIZED WORKSPACE
+              {text.banner}
             </p>
 
             <h2 className="mt-4 text-3xl font-bold">
-              Make AgriLanka yours
+              {text.bannerHeading}
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">
-              Manage your appearance, accessibility
-              and data display preferences.
-              Your settings are stored locally
-              in your browser.
+              {text.bannerDescription}
             </p>
 
           </div>
@@ -153,11 +204,75 @@ export default function Settings() {
 
         <div className="space-y-6">
 
+          {/* Language preferences */}
+
+          <SettingsSection
+            title={text.language}
+            description={text.languageDescription}
+            icon={Globe}
+          >
+
+            <div className="grid gap-4 sm:grid-cols-3">
+
+              {languages.map((item) => {
+                const selected = language === item.id
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() =>
+                      handleLanguage(item.id)
+                    }
+                    className={`min-w-0 rounded-2xl border-2 p-5 text-left transition-all ${
+                      selected
+                        ? 'border-[#4C956C] bg-[#E8F0E3]'
+                        : 'border-gray-200 hover:border-[#4C956C]'
+                    }`}
+                  >
+
+                    <div className="mb-5 flex items-center justify-between gap-3">
+
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#123D2B] text-white">
+
+                        <Globe size={24} />
+
+                      </div>
+
+                      {selected && (
+                        <CheckCircle2
+                          size={22}
+                          className="text-[#4C956C]"
+                        />
+                      )}
+
+                    </div>
+
+                    <h3
+                      lang={item.id}
+                      className="text-xl font-bold text-[#123D2B]"
+                    >
+                      {item.nativeName}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-gray-500">
+                      {item.name}
+                    </p>
+
+                  </button>
+                )
+              })}
+
+            </div>
+
+          </SettingsSection>
+
           {/* Appearance */}
 
           <SettingsSection
-            title="Appearance"
-            description="Customize your workspace appearance"
+            title={text.appearance}
+            description={text.appearanceDescription}
             icon={Palette}
           >
 
@@ -180,7 +295,7 @@ export default function Settings() {
                     onClick={() =>
                       updateDraft('theme', theme.id)
                     }
-                    className={`rounded-2xl border-2 p-4 text-left transition-all ${
+                    className={`min-w-0 rounded-2xl border-2 p-4 text-left transition-all ${
                       selected
                         ? 'border-[#4C956C] bg-[#E8F0E3]'
                         : 'border-gray-200 hover:border-[#4C956C]'
@@ -233,13 +348,13 @@ export default function Settings() {
 
                     </div>
 
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
 
                       <div className="flex items-center gap-2">
 
                         <Icon
                           size={18}
-                          className="text-[#4C956C]"
+                          className="shrink-0 text-[#4C956C]"
                         />
 
                         <span className="font-semibold">
@@ -251,13 +366,13 @@ export default function Settings() {
                       {selected && (
                         <Check
                           size={18}
-                          className="text-[#4C956C]"
+                          className="shrink-0 text-[#4C956C]"
                         />
                       )}
 
                     </div>
 
-                    <p className="mt-2 text-xs text-gray-500">
+                    <p className="mt-2 text-xs leading-relaxed text-gray-500">
                       {theme.description}
                     </p>
 
@@ -272,8 +387,8 @@ export default function Settings() {
           {/* Display preferences */}
 
           <SettingsSection
-            title="Display Preferences"
-            description="Personalize your data workspace"
+            title={text.display}
+            description={text.displayDescription}
             icon={SlidersHorizontal}
           >
 
@@ -281,46 +396,48 @@ export default function Settings() {
 
               <div className="flex items-center justify-between gap-5 pb-6">
 
-                <div>
+                <div className="min-w-0">
 
                   <h3 className="font-semibold">
-                    Interface Animations
+                    {text.animations}
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-500">
-                    Enable smooth interface transitions
-                    and motion effects.
+                  <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                    {text.animationsDescription}
                   </p>
 
                 </div>
 
-                <ToggleSwitch
-                  label="Interface animations"
-                  checked={draft.animations}
-                  onChange={(value) =>
-                    updateDraft('animations', value)
-                  }
-                />
+                <div className="shrink-0">
+
+                  <ToggleSwitch
+                    label={text.animations}
+                    checked={draft.animations}
+                    onChange={(value) =>
+                      updateDraft('animations', value)
+                    }
+                  />
+
+                </div>
 
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-5 pt-6">
 
-                <div>
+                <div className="min-w-0">
 
                   <h3 className="font-semibold">
-                    Default Rows Per Page
+                    {text.rows}
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-500">
-                    Choose the default number of records
-                    displayed in Data Explorer.
+                  <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                    {text.rowsDescription}
                   </p>
 
                 </div>
 
                 <select
-                  aria-label="Default rows per page"
+                  aria-label={text.rows}
                   value={draft.rowsPerPage}
                   onChange={(event) =>
                     updateDraft(
@@ -328,12 +445,12 @@ export default function Settings() {
                       Number(event.target.value)
                     )
                   }
-                  className="rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm outline-none focus:border-[#4C956C]"
+                  className="max-w-full rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm outline-none focus:border-[#4C956C]"
                 >
 
                   {[10, 25, 50, 100].map((size) => (
                     <option key={size} value={size}>
-                      {size} records
+                      {size} {text.records}
                     </option>
                   ))}
 
@@ -348,19 +465,19 @@ export default function Settings() {
           {/* Data and storage */}
 
           <SettingsSection
-            title="Data & Storage"
-            description="Manage locally stored preferences"
+            title={text.storage}
+            description={text.storageDescription}
             icon={Database}
           >
 
             <div className="divide-y divide-gray-100">
 
               {[
-                ['Storage Method', 'Browser Local Storage'],
-                ['Application Version', '1.0.0'],
-                ['Data Provider', 'Department of Agriculture'],
-                ['API Format', 'JSON'],
-                ['Available Datasets', '6'],
+                [text.storageMethod, text.browserStorage],
+                [text.version, '1.0.0'],
+                [text.provider, text.department],
+                [text.format, 'JSON'],
+                [text.datasets, '6'],
               ].map(([label, value]) => (
 
                 <div
@@ -389,9 +506,12 @@ export default function Settings() {
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#4C956C]"
             >
 
-              Official API Documentation
+              {text.documentation}
 
-              <ExternalLink size={15} />
+              <ExternalLink
+                size={15}
+                className="shrink-0"
+              />
 
             </a>
 
@@ -400,22 +520,19 @@ export default function Settings() {
           {/* Privacy */}
 
           <SettingsSection
-            title="Privacy & Security"
-            description="Information about your preferences"
+            title={text.privacy}
+            description={text.privacyDescription}
             icon={ShieldCheck}
           >
 
             <div className="rounded-2xl bg-[#E8F0E3] p-5">
 
               <h3 className="font-semibold text-[#123D2B]">
-                Local preferences
+                {text.localPreferences}
               </h3>
 
               <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                Your appearance and display preferences
-                are saved in this browser. These preferences
-                are not submitted to the agricultural API.
-                Clearing browser storage will remove them.
+                {text.localDescription}
               </p>
 
             </div>
@@ -428,19 +545,19 @@ export default function Settings() {
 
         {message && (
           <div
-            role="status"
+            role={message === 'saveError' ? 'alert' : 'status'}
             className={`mt-6 flex items-center gap-3 rounded-xl border p-4 text-sm ${
-              failed
+              message === 'saveError'
                 ? 'border-red-200 bg-red-50 text-red-700'
                 : 'border-green-200 bg-green-50 text-green-700'
             }`}
           >
 
-            {failed
-              ? <AlertCircle size={21} />
-              : <CheckCircle2 size={21} />}
+            {message === 'saveError'
+              ? <AlertCircle size={21} className="shrink-0" />
+              : <CheckCircle2 size={21} className="shrink-0" />}
 
-            {message}
+            {text[message]}
 
           </div>
         )}
@@ -452,33 +569,41 @@ export default function Settings() {
           <p className="text-sm text-gray-500">
 
             {hasChanges
-              ? 'You have unsaved changes.'
-              : 'Your preferences are up to date.'}
+              ? text.unsaved
+              : text.upToDate}
 
           </p>
 
           <div className="flex flex-wrap gap-3">
 
             <button
+              type="button"
               onClick={handleReset}
               className="flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-medium hover:bg-gray-50"
             >
 
-              <RotateCcw size={17} />
+              <RotateCcw
+                size={17}
+                className="shrink-0"
+              />
 
-              Reset Defaults
+              {text.reset}
 
             </button>
 
             <button
+              type="button"
               onClick={handleSave}
               disabled={!hasChanges}
               className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 text-sm font-medium text-white hover:bg-[#286447] disabled:cursor-not-allowed disabled:opacity-50"
             >
 
-              <Save size={17} />
+              <Save
+                size={17}
+                className="shrink-0"
+              />
 
-              Save Preferences
+              {text.save}
 
             </button>
 

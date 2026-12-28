@@ -9,11 +9,16 @@ import type {
 } from '../types/api'
 
 import type { Season } from '../types/season'
+import type { Language } from '../types/settings'
 
 import {
   getSeasonType,
   getSeasonStatus,
 } from './seasonUtils'
+
+import {
+  localizeAnalyticsLabel,
+} from '../i18n/analyticsLabels'
 
 export const CHART_COLORS = [
   '#123D2B',
@@ -29,7 +34,8 @@ export const CHART_COLORS = [
 
 export function getCropCategoryDistribution(
   crops: Crop[],
-  categories: CropCategory[]
+  categories: CropCategory[],
+  language: Language = 'en'
 ) {
   const result = categories.map((category) => ({
     name: category.description,
@@ -54,7 +60,10 @@ export function getCropCategoryDistribution(
 
   if (uncategorized > 0) {
     result.push({
-      name: 'Uncategorized',
+      name: localizeAnalyticsLabel(
+        'Uncategorized',
+        language
+      ),
       value: uncategorized,
     })
   }
@@ -63,17 +72,23 @@ export function getCropCategoryDistribution(
 }
 
 export function getCropTypeDistribution(
-  crops: Crop[]
+  crops: Crop[],
+  language: Language = 'en'
 ) {
-  const counts: Record<string, number> = {}
+  const counts = new Map<string, number>()
 
   crops.forEach((crop) => {
-    const type = crop.cropType || 'Unknown'
+    const type =
+      crop.cropType ||
+      localizeAnalyticsLabel('Unknown', language)
 
-    counts[type] = (counts[type] || 0) + 1
+    counts.set(
+      type,
+      (counts.get(type) ?? 0) + 1
+    )
   })
 
-  return Object.entries(counts)
+  return Array.from(counts.entries())
     .map(([name, value]) => ({
       name,
       value,
@@ -104,19 +119,22 @@ export function getSeasonDistribution(
     {
       name: 'Maha',
       value: seasons.filter(
-        (season) => getSeasonType(season) === 'Maha'
+        (season) =>
+          getSeasonType(season) === 'Maha'
       ).length,
     },
     {
       name: 'Yala',
       value: seasons.filter(
-        (season) => getSeasonType(season) === 'Yala'
+        (season) =>
+          getSeasonType(season) === 'Yala'
       ).length,
     },
     {
       name: 'Other',
       value: seasons.filter(
-        (season) => getSeasonType(season) === 'Other'
+        (season) =>
+          getSeasonType(season) === 'Other'
       ).length,
     },
   ].filter((item) => item.value > 0)
@@ -154,7 +172,9 @@ export function getAnnualSeasonDistribution(
   seasons: Season[]
 ) {
   const years = [
-    ...new Set(seasons.map((season) => season.year)),
+    ...new Set(
+      seasons.map((season) => season.year)
+    ),
   ].sort((a, b) => a - b)
 
   return years.map((year) => ({
@@ -175,7 +195,8 @@ export function getAnnualSeasonDistribution(
 }
 
 export function getCropDataCompleteness(
-  crops: Crop[]
+  crops: Crop[],
+  language: Language = 'en'
 ) {
   const fields: {
     name: string
@@ -219,17 +240,30 @@ export function getCropDataCompleteness(
     const available = crops.filter((crop) => {
       const value = crop[field.key]
 
+      if (field.key === 'soilTypeDTO') {
+        return Boolean(
+          crop.soilTypeDTO?.description?.trim()
+        )
+      }
+
       return (
         value !== undefined &&
         value !== null &&
-        (typeof value !== 'string' ||
-          value.trim() !== '')
+        (
+          typeof value !== 'string' ||
+          value.trim() !== ''
+        )
       )
     }).length
 
     return {
-      name: field.name,
+      name: localizeAnalyticsLabel(
+        field.name,
+        language
+      ),
+
       available,
+
       missing: crops.length - available,
 
       percentage: crops.length

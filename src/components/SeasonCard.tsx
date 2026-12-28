@@ -7,12 +7,20 @@ import {
 
 import type { Season } from '../types/season'
 
+import useTranslation from '../hooks/useTranslation'
+
 import {
   getSeasonType,
   getSeasonStatus,
-  formatSeasonDate,
   getSeasonDuration,
 } from '../utils/seasonUtils'
+
+import {
+  seasonTranslations,
+  localizeSeasonDate,
+  localizeSeasonType,
+  localizeSeasonStatus,
+} from '../i18n/seasonTranslations'
 
 interface SeasonCardProps {
   season: Season
@@ -21,8 +29,13 @@ interface SeasonCardProps {
 export default function SeasonCard({
   season,
 }: SeasonCardProps) {
+  const { language } = useTranslation()
+
+  const text = seasonTranslations[language]
+
   const type = getSeasonType(season)
   const status = getSeasonStatus(season)
+
   const Icon = type === 'Maha' ? CloudRain : Sun
 
   const statusStyle =
@@ -35,10 +48,10 @@ export default function SeasonCard({
   return (
     <article className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between gap-3">
 
         <div
-          className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${
             type === 'Maha'
               ? 'bg-[#E8F0E3] text-[#4C956C]'
               : 'bg-[#FFF3D6] text-[#B88724]'
@@ -48,9 +61,9 @@ export default function SeasonCard({
         </div>
 
         <span
-          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyle}`}
+          className={`rounded-full px-3 py-1.5 text-center text-xs font-semibold ${statusStyle}`}
         >
-          {status}
+          {localizeSeasonStatus(status, language)}
         </span>
 
       </div>
@@ -64,7 +77,11 @@ export default function SeasonCard({
       </h3>
 
       <p className="mt-1 text-sm text-gray-500">
-        {type} Agricultural Season
+        {type === 'Maha'
+          ? text.mahaSeason
+          : type === 'Yala'
+            ? text.yalaSeason
+            : `${localizeSeasonType(type, language)} ${text.agriculturalSeason}`}
       </p>
 
       <div className="my-5 border-t border-gray-100" />
@@ -79,13 +96,18 @@ export default function SeasonCard({
           />
 
           <div>
+
             <p className="text-xs text-gray-500">
-              Start Date
+              {text.startDate}
             </p>
 
             <p className="text-sm font-semibold">
-              {formatSeasonDate(season.startDate)}
+              {localizeSeasonDate(
+                season.startDate,
+                language
+              )}
             </p>
+
           </div>
 
         </div>
@@ -98,13 +120,18 @@ export default function SeasonCard({
           />
 
           <div>
+
             <p className="text-xs text-gray-500">
-              End Date
+              {text.endDate}
             </p>
 
             <p className="text-sm font-semibold">
-              {formatSeasonDate(season.endDate)}
+              {localizeSeasonDate(
+                season.endDate,
+                language
+              )}
             </p>
+
           </div>
 
         </div>
@@ -117,13 +144,15 @@ export default function SeasonCard({
           />
 
           <div>
+
             <p className="text-xs text-gray-500">
-              Season Duration
+              {text.duration}
             </p>
 
             <p className="text-sm font-semibold">
-              {getSeasonDuration(season)} days
+              {getSeasonDuration(season)} {text.days}
             </p>
+
           </div>
 
         </div>
