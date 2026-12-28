@@ -17,6 +17,7 @@ import {
   loadSettings,
   saveSettings,
   applyTheme,
+  applyLanguage,
 } from '../utils/settingsUtils'
 
 export function SettingsProvider({
@@ -26,6 +27,8 @@ export function SettingsProvider({
 }) {
   const [settings, setSettings] =
     useState<UserSettings>(loadSettings)
+
+  // Theme settings
 
   useEffect(() => {
     applyTheme(settings.theme)
@@ -45,6 +48,8 @@ export function SettingsProvider({
     }
   }, [settings.theme])
 
+  // Animation settings
+
   useEffect(() => {
     document.documentElement.classList.toggle(
       'reduce-animations',
@@ -52,10 +57,20 @@ export function SettingsProvider({
     )
   }, [settings.animations])
 
+  // Language settings
+
+  useEffect(() => {
+    applyLanguage(settings.language)
+  }, [settings.language])
+
+  // Save user preferences
+
   function updateSettings(nextSettings: UserSettings) {
     saveSettings(nextSettings)
     setSettings(nextSettings)
   }
+
+  // Reset user preferences
 
   function resetSettings() {
     updateSettings({ ...DEFAULT_SETTINGS })

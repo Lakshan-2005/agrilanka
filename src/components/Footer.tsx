@@ -8,22 +8,59 @@ import {
 
 import { Link } from 'react-router-dom'
 
-const exploreLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Crop Explorer', path: '/crops' },
-  { name: 'Agricultural Regions', path: '/regions' },
-  { name: 'Seasonal Intelligence', path: '/seasons' },
-  { name: 'About AgriLanka', path: '/about' },
-]
+import useTranslation from '../hooks/useTranslation'
 
-const workspaceLinks = [
-  { name: 'Dashboard', path: '/dashboard' },
-  { name: 'Analytics', path: '/dashboard/analytics' },
-  { name: 'Data Explorer', path: '/dashboard/data-explorer' },
-  { name: 'Settings', path: '/dashboard/settings' },
-]
+import {
+  homeTranslations,
+} from '../i18n/homeTranslations'
 
 export default function Footer() {
+  const { t, language } = useTranslation()
+
+  const text = homeTranslations[language]
+
+  const exploreLinks = [
+    {
+      name: t('home'),
+      path: '/',
+    },
+    {
+      name: t('cropExplorer'),
+      path: '/crops',
+    },
+    {
+      name: t('regions'),
+      path: '/regions',
+    },
+    {
+      name: t('seasons'),
+      path: '/seasons',
+    },
+    {
+      name: t('about'),
+      path: '/about',
+    },
+  ]
+
+  const workspaceLinks = [
+    {
+      name: t('dashboard'),
+      path: '/dashboard',
+    },
+    {
+      name: t('analytics'),
+      path: '/dashboard/analytics',
+    },
+    {
+      name: t('dataExplorer'),
+      path: '/dashboard/data-explorer',
+    },
+    {
+      name: t('settings'),
+      path: '/dashboard/settings',
+    },
+  ]
+
   return (
     <footer className="bg-[#123D2B] text-white">
 
@@ -40,7 +77,7 @@ export default function Footer() {
               className="flex items-center gap-3"
             >
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
 
                 <Sprout
                   size={28}
@@ -55,8 +92,8 @@ export default function Footer() {
                   AgriLanka
                 </h2>
 
-                <p className="text-[9px] tracking-widest text-[#D9ED92]">
-                  AGRICULTURAL INTELLIGENCE
+                <p className="text-[9px] text-[#D9ED92]">
+                  {text.tagline}
                 </p>
 
               </div>
@@ -64,18 +101,14 @@ export default function Footer() {
             </Link>
 
             <p className="mt-6 text-sm leading-relaxed text-white/60">
-
-              Making Sri Lankan agricultural information
-              accessible through modern technology
-              and data visualization.
-
+              {text.footerDescription}
             </p>
 
             <div className="mt-6 flex items-center gap-2 text-sm text-[#D9ED92]">
 
               <Globe size={17} />
 
-              Sri Lanka
+              {text.country}
 
             </div>
 
@@ -86,7 +119,7 @@ export default function Footer() {
           <div>
 
             <h3 className="mb-6 font-semibold">
-              Explore
+              {text.explore}
             </h3>
 
             <div className="space-y-4">
@@ -114,7 +147,7 @@ export default function Footer() {
           <div>
 
             <h3 className="mb-6 font-semibold">
-              Workspace
+              {text.workspace}
             </h3>
 
             <div className="space-y-4">
@@ -142,7 +175,7 @@ export default function Footer() {
           <div>
 
             <h3 className="mb-6 font-semibold">
-              Data & Resources
+              {text.resources}
             </h3>
 
             <div className="flex items-start gap-3">
@@ -155,11 +188,11 @@ export default function Footer() {
               <div>
 
                 <p className="text-sm font-medium">
-                  Department of Agriculture
+                  {text.department}
                 </p>
 
                 <p className="mt-1 text-xs text-white/50">
-                  Sri Lanka
+                  {text.country}
                 </p>
 
               </div>
@@ -173,9 +206,12 @@ export default function Footer() {
               className="mt-5 flex items-center gap-2 text-sm text-[#D9ED92] hover:underline"
             >
 
-              API Documentation
+              {text.apiDocs}
 
-              <ArrowUpRight size={15} />
+              <ArrowUpRight
+                size={15}
+                className="shrink-0"
+              />
 
             </a>
 
@@ -186,15 +222,20 @@ export default function Footer() {
               className="mt-4 flex items-center gap-2 text-sm text-white/60 hover:text-[#D9ED92]"
             >
 
-              Official DOA Website
+              {text.officialWebsite}
 
-              <ArrowUpRight size={15} />
+              <ArrowUpRight
+                size={15}
+                className="shrink-0"
+              />
 
             </a>
 
           </div>
 
         </div>
+
+        {/* Copyright */}
 
         <div className="mt-14 border-t border-white/10 pt-8">
 
@@ -203,7 +244,8 @@ export default function Footer() {
             <p className="text-xs text-white/50">
 
               © {new Date().getFullYear()} AgriLanka.
-              Academic Project.
+              {' '}
+              {text.academicProject}
 
             </p>
 
@@ -211,10 +253,10 @@ export default function Footer() {
 
               <GraduationCap
                 size={18}
-                className="text-[#D9ED92]"
+                className="shrink-0 text-[#D9ED92]"
               />
 
-              Agricultural Information System
+              {text.system}
 
             </div>
 
@@ -222,11 +264,7 @@ export default function Footer() {
 
           <p className="mt-5 max-w-4xl text-xs leading-relaxed text-white/50">
 
-            AgriLanka is an independent educational project.
-            It is not an official government website.
-            Agricultural information is sourced from the
-            Department of Agriculture API and may be
-            incomplete or subject to change.
+            {text.disclaimer}
 
           </p>
 

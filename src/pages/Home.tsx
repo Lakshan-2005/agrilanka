@@ -23,8 +23,13 @@ import {
 import type { MouseEvent } from 'react'
 
 import Features from '../components/Features'
+import useTranslation from '../hooks/useTranslation'
+import { homeTranslations } from '../i18n/homeTranslations'
 
 export default function Home() {
+  const { language } = useTranslation()
+  const text = homeTranslations[language]
+
   const reduceMotion = useReducedMotion()
 
   const mouseX = useMotionValue(0)
@@ -76,20 +81,20 @@ export default function Home() {
 
   const modules = [
     {
-      title: 'Crop Intelligence',
-      description: 'Explore agricultural crops',
+      title: text.cropTitle,
+      description: text.cropDescription,
       icon: Sprout,
       path: '/crops',
     },
     {
-      title: 'Regional Insights',
-      description: 'Discover agricultural regions',
+      title: text.regionTitle,
+      description: text.regionDescription,
       icon: MapPin,
       path: '/regions',
     },
     {
-      title: 'Seasonal Planning',
-      description: 'Explore Maha and Yala',
+      title: text.seasonTitle,
+      description: text.seasonDescription,
       icon: CalendarDays,
       path: '/seasons',
     },
@@ -97,8 +102,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#F6F8F2]">
-
-      {/* Cinematic hero section */}
 
       <section
         onMouseMove={handleMouseMove}
@@ -125,23 +128,19 @@ export default function Home() {
 
         </motion.div>
 
-        {/* Gradient overlays */}
-
         <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#08291C]/95 via-[#123D2B]/75 to-[#123D2B]/25" />
 
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#08291C]/90 via-transparent to-black/10" />
-
-        {/* Decorative elements */}
 
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" />
 
         <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border border-white/10" />
 
-        {/* Main hero content */}
+        {/* Hero content */}
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.3fr_0.7fr] lg:px-10 lg:py-28">
 
-          <div>
+          <div className="min-w-0">
 
             <motion.div
               initial={{
@@ -153,7 +152,7 @@ export default function Home() {
               className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 backdrop-blur-md"
             >
 
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-2 w-2 shrink-0">
 
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9ED92] opacity-60 motion-reduce:animate-none" />
 
@@ -161,8 +160,8 @@ export default function Home() {
 
               </span>
 
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#D9ED92] sm:text-xs">
-                AGRICULTURAL INTELLIGENCE
+              <span className="text-xs font-semibold text-[#D9ED92]">
+                {text.tagline}
               </span>
 
             </motion.div>
@@ -177,17 +176,21 @@ export default function Home() {
                 duration: 0.8,
                 delay: 0.15,
               }}
-              className="text-5xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className={`break-words font-bold text-white ${
+                language === 'en'
+                  ? 'text-5xl leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl'
+                  : 'text-4xl leading-[1.4] sm:text-5xl lg:text-6xl'
+              }`}
             >
 
-              Growing a
+              {text.heading1}
 
               <span className="mt-2 block text-[#D9ED92]">
-                smarter
+                {text.heading2}
               </span>
 
               <span className="block text-[#D9ED92]">
-                tomorrow.
+                {text.heading3}
               </span>
 
             </motion.h1>
@@ -205,9 +208,7 @@ export default function Home() {
               className="mt-7 max-w-xl text-base leading-relaxed text-white/75 md:text-lg"
             >
 
-              Discover Sri Lanka's agricultural landscape
-              through intelligent data, interactive
-              visualizations and modern technology.
+              {text.description}
 
             </motion.p>
 
@@ -231,11 +232,11 @@ export default function Home() {
                 className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#D9ED92] px-7 py-4 font-bold text-[#123D2B] shadow-lg transition hover:bg-white"
               >
 
-                Explore Platform
+                {text.explorePlatform}
 
                 <ArrowRight
                   size={20}
-                  className="transition-transform group-hover:translate-x-1"
+                  className="shrink-0 transition-transform group-hover:translate-x-1"
                 />
 
               </Link>
@@ -245,9 +246,12 @@ export default function Home() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/5 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:bg-white/15"
               >
 
-                Learn More
+                {text.learnMore}
 
-                <ArrowUpRight size={18} />
+                <ArrowUpRight
+                  size={18}
+                  className="shrink-0"
+                />
 
               </Link>
 
@@ -265,7 +269,7 @@ export default function Home() {
               className="mt-10 flex items-center gap-3"
             >
 
-              <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+              <div className="shrink-0 rounded-xl border border-white/15 bg-white/10 p-3">
 
                 <Database
                   size={20}
@@ -277,11 +281,11 @@ export default function Home() {
               <div>
 
                 <p className="text-sm font-semibold text-white">
-                  Official Agricultural Data
+                  {text.officialData}
                 </p>
 
                 <p className="mt-1 text-xs text-white/60">
-                  Department of Agriculture, Sri Lanka
+                  {text.department}, {text.country}
                 </p>
 
               </div>
@@ -302,18 +306,18 @@ export default function Home() {
               duration: 0.9,
               delay: 0.5,
             }}
-            className="relative space-y-4"
+            className="relative min-w-0 space-y-4"
           >
 
             <div className="mb-6 flex items-center gap-2">
 
               <Globe
                 size={17}
-                className="text-[#D9ED92]"
+                className="shrink-0 text-[#D9ED92]"
               />
 
-              <span className="text-xs font-semibold tracking-[0.2em] text-white/70">
-                EXPLORE AGRILANKA
+              <span className="text-xs font-semibold text-white/70">
+                {text.exploreAgriLanka}
               </span>
 
             </div>
@@ -323,7 +327,7 @@ export default function Home() {
 
               return (
                 <motion.div
-                  key={item.title}
+                  key={item.path}
                   initial={{
                     opacity: 0,
                     y: reduceMotion ? 0 : 20,
@@ -354,16 +358,12 @@ export default function Home() {
 
                     <div className="min-w-0 flex-1">
 
-                      <h2 className="font-semibold text-white">
-
+                      <h2 className="break-words font-semibold leading-relaxed text-white">
                         {item.title}
-
                       </h2>
 
                       <p className="mt-1 text-xs leading-relaxed text-white/65">
-
                         {item.description}
-
                       </p>
 
                     </div>
@@ -383,11 +383,11 @@ export default function Home() {
 
               <Leaf
                 size={15}
-                className="text-[#D9ED92]"
+                className="shrink-0 text-[#D9ED92]"
               />
 
               <span className="text-xs text-white/60">
-                Connecting agriculture with technology
+                {text.connecting}
               </span>
 
             </div>
@@ -400,12 +400,12 @@ export default function Home() {
 
         <a
           href="#platform-features"
-          aria-label="Explore platform features"
+          aria-label={text.featureBadge}
           className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/60 md:flex"
         >
 
-          <span className="text-[9px] tracking-[0.25em]">
-            SCROLL TO EXPLORE
+          <span className="text-[9px]">
+            {text.scroll}
           </span>
 
           <motion.div
@@ -427,8 +427,6 @@ export default function Home() {
         </a>
 
       </section>
-
-      {/* Existing platform features */}
 
       <div
         id="platform-features"

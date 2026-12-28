@@ -1,5 +1,10 @@
-import { useState } from 'react'
-import { Outlet, useLocation, Link } from 'react-router-dom'
+import { useState, useCallback } from 'react'
+
+import {
+  Outlet,
+  useLocation,
+  Link,
+} from 'react-router-dom'
 
 import {
   Menu,
@@ -9,44 +14,86 @@ import {
 } from 'lucide-react'
 
 import Sidebar from '../components/Sidebar'
+import LanguageSwitcher from '../components/LanguageSwitcher'
 
-const pageTitles: Record<string, string> = {
-  '/dashboard': 'Overview',
-  '/dashboard/crops': 'Crop Intelligence',
-  '/dashboard/regions': 'Regional Insights',
-  '/dashboard/seasons': 'Seasonal Planning',
-  '/dashboard/analytics': 'Analytics',
-  '/dashboard/data-explorer': 'Data Explorer',
-  '/dashboard/settings': 'Settings',
+import useTranslation from '../hooks/useTranslation'
+
+import type {
+  TranslationKey,
+} from '../i18n/translations'
+
+const pageTitles: Record<string, TranslationKey> = {
+  '/dashboard': 'overview',
+  '/dashboard/crops': 'cropExplorer',
+  '/dashboard/regions': 'regions',
+  '/dashboard/seasons': 'seasons',
+  '/dashboard/analytics': 'analytics',
+  '/dashboard/data-explorer': 'dataExplorer',
+  '/dashboard/settings': 'settings',
 }
 
 export default function DashboardLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false)
+
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false)
+  }, [])
 
   const location = useLocation()
 
-  const pathname = location.pathname.replace(/\/$/, '')
+  const { t, language } = useTranslation()
+
+  const labels = {
+    en: {
+      workspace: 'Workspace',
+      country: 'Sri Lanka',
+      system: 'Agricultural Information System',
+      notFound: 'Page Not Found',
+    },
+    si: {
+      workspace: 'වැඩ අවකාශය',
+      country: 'ශ්‍රී ලංකාව',
+      system: 'කෘෂිකාර්මික තොරතුරු පද්ධතිය',
+      notFound: 'පිටුව හමු නොවීය',
+    },
+    ta: {
+      workspace: 'பணியிடம்',
+      country: 'இலங்கை',
+      system: 'விவசாய தகவல் அமைப்பு',
+      notFound: 'பக்கம் கிடைக்கவில்லை',
+    },
+  }[language]
+
+  const pathname =
+    location.pathname.replace(/\/$/, '')
 
   const isCropDetails =
     pathname.startsWith('/dashboard/crops/')
 
+  const pageKey = pageTitles[pathname]
+
   const currentPage = isCropDetails
-    ? 'Crop Details'
-    : pageTitles[pathname] || 'Page Not Found'
+    ? t('cropDetails')
+    : pageKey
+      ? t(pageKey)
+      : labels.notFound
 
   return (
     <div className="min-h-screen bg-[#F6F8F2]">
 
       <Sidebar
         isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+        onClose={closeSidebar}
       />
 
       <div className="min-w-0 lg:ml-64">
 
-        <header className="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-2 border-b border-green-900/10 bg-white/90 px-3 backdrop-blur-xl sm:gap-4 sm:px-6 md:px-8">
+        {/* Dashboard header */}
 
-          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <header className="sticky top-0 z-30 flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-green-900/10 bg-white/90 px-3 py-3 backdrop-blur-xl sm:px-6 md:px-8">
+
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
 
             <button
               type="button"
@@ -60,13 +107,18 @@ export default function DashboardLayout() {
 
             <Link
               to="/"
+              aria-label={t('home')}
               className="hidden shrink-0 rounded-lg bg-[#123D2B] p-2 sm:block lg:hidden"
             >
+
               <Sprout
                 size={20}
                 className="text-[#D9ED92]"
               />
+
             </Link>
+
+            {/* Breadcrumb */}
 
             <nav
               aria-label="Breadcrumb"
@@ -77,7 +129,7 @@ export default function DashboardLayout() {
                 to="/dashboard"
                 className="hidden text-gray-400 hover:text-[#4C956C] sm:inline"
               >
-                Workspace
+                {labels.workspace}
               </Link>
 
               <ChevronRight
@@ -87,23 +139,26 @@ export default function DashboardLayout() {
 
               {isCropDetails && (
                 <>
+
                   <Link
                     to="/dashboard/crops"
-                    className="hidden whitespace-nowrap text-gray-500 hover:text-[#4C956C] md:inline"
+                    className="hidden text-gray-500 hover:text-[#4C956C] xl:inline"
                   >
-                    Crop Intelligence
+                    {t('cropExplorer')}
                   </Link>
 
                   <ChevronRight
                     size={16}
-                    className="hidden shrink-0 text-gray-400 md:block"
+                    className="hidden shrink-0 text-gray-400 xl:block"
                   />
+
                 </>
               )}
 
               <span
                 aria-current="page"
                 className="truncate font-semibold text-[#123D2B]"
+                title={currentPage}
               >
                 {currentPage}
               </span>
@@ -112,9 +167,13 @@ export default function DashboardLayout() {
 
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          {/* Header actions */}
 
-            <div className="hidden items-center gap-2 rounded-full border border-green-100 bg-green-50 px-4 py-2 sm:flex">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+
+            <LanguageSwitcher />
+
+            <div className="hidden items-center gap-2 rounded-full border border-green-100 bg-green-50 px-4 py-2 2xl:flex">
 
               <Globe
                 size={16}
@@ -122,12 +181,12 @@ export default function DashboardLayout() {
               />
 
               <span className="text-xs font-medium text-[#123D2B]">
-                Sri Lanka
+                {labels.country}
               </span>
 
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#123D2B] text-sm font-bold text-white">
+            <div className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#123D2B] text-sm font-bold text-white sm:flex">
               AL
             </div>
 
@@ -135,19 +194,23 @@ export default function DashboardLayout() {
 
         </header>
 
+        {/* Page content */}
+
         <div className="min-h-[calc(100vh-80px)] min-w-0">
 
           <Outlet />
 
         </div>
 
+        {/* Dashboard footer */}
+
         <footer className="border-t border-green-900/10 px-6 py-5 text-center text-xs text-gray-500">
 
-          AgriLanka — Agricultural Information System
+          AgriLanka — {labels.system}
 
           <span className="mx-2">·</span>
 
-          Sri Lanka
+          {labels.country}
 
         </footer>
 

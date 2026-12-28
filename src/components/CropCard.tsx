@@ -9,6 +9,8 @@ import {
 } from 'lucide-react'
 
 import type { Crop } from '../types/crop'
+import useTranslation from '../hooks/useTranslation'
+import { cropTranslations } from '../i18n/cropTranslations'
 
 interface CropCardProps {
   crop: Crop
@@ -20,6 +22,9 @@ export default function CropCard({
 }: CropCardProps) {
   const [imageFailed, setImageFailed] = useState(false)
 
+  const { language } = useTranslation()
+  const text = cropTranslations[language]
+
   const location = useLocation()
 
   const basePath = location.pathname.startsWith('/dashboard')
@@ -28,7 +33,7 @@ export default function CropCard({
 
   const category =
     crop.cropSubCategoryDTO?.cropCategoryDTO?.description ||
-    'Uncategorized'
+    text.uncategorized
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -38,6 +43,7 @@ export default function CropCard({
       <div className="relative h-52 overflow-hidden bg-[#E8F0E3]">
 
         {crop.presignedUrl && !imageFailed ? (
+
           <img
             src={crop.presignedUrl}
             alt={crop.description}
@@ -46,8 +52,10 @@ export default function CropCard({
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
+
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-3">
+
+          <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
 
             <Sprout
               size={72}
@@ -56,24 +64,31 @@ export default function CropCard({
             />
 
             <span className="text-xs text-[#4C956C]">
-              Image unavailable
+              {text.imageUnavailable}
             </span>
 
           </div>
+
         )}
 
         {/* Category badge */}
 
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#123D2B]">
+
           {category}
+
         </span>
 
         {/* Crop type badge */}
 
         {crop.cropType && (
+
           <span className="absolute bottom-3 right-3 rounded-full bg-[#123D2B]/90 px-3 py-1 text-xs text-white">
+
             {crop.cropType}
+
           </span>
+
         )}
 
       </div>
@@ -83,16 +98,22 @@ export default function CropCard({
       <div className="p-5">
 
         <p className="mb-2 text-xs font-semibold tracking-wider text-[#4C956C]">
+
           {crop.cropId}
+
         </p>
 
-        <h3 className="text-xl font-bold text-[#123D2B]">
+        <h3 className="break-words text-xl font-bold text-[#123D2B]">
+
           {crop.description}
+
         </h3>
 
         <p className="mt-1 min-h-5 text-sm italic text-gray-500">
+
           {crop.scientificName ||
-            'Scientific name unavailable'}
+            text.scientificUnavailable}
+
         </p>
 
         {/* Environmental information */}
@@ -106,9 +127,11 @@ export default function CropCard({
               className="shrink-0 text-[#4C956C]"
             />
 
-            <span>
+            <span className="leading-relaxed">
+
               {crop.optimumTemperature ||
-                'Temperature unavailable'}
+                text.temperatureUnavailable}
+
             </span>
 
           </div>
@@ -120,9 +143,11 @@ export default function CropCard({
               className="shrink-0 text-[#4C956C]"
             />
 
-            <span>
+            <span className="leading-relaxed">
+
               {crop.annualRainfall ||
-                'Rainfall unavailable'}
+                text.rainfallUnavailable}
+
             </span>
 
           </div>
@@ -133,11 +158,15 @@ export default function CropCard({
 
         <Link
           to={`${basePath}/${encodeURIComponent(crop.cropId)}`}
-          className="mt-5 flex w-full items-center justify-between rounded-xl bg-[#F0F7ED] px-4 py-3 text-sm font-semibold text-[#123D2B] transition-colors duration-300 hover:bg-[#123D2B] hover:text-white"
+          className="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#F0F7ED] px-4 py-3 text-sm font-semibold text-[#123D2B] transition-colors duration-300 hover:bg-[#123D2B] hover:text-white"
         >
-          View Crop Details
 
-          <ArrowUpRight size={17} />
+          {text.viewDetails}
+
+          <ArrowUpRight
+            size={17}
+            className="shrink-0"
+          />
 
         </Link>
 

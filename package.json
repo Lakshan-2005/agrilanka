@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/noto-sans-sinhala": "^6.0.0",
+    "@fontsource/noto-sans-tamil": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",

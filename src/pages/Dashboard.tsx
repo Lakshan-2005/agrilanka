@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
@@ -31,6 +30,11 @@ import {
 } from 'recharts'
 
 import { useGeography } from '../hooks/useGeography'
+import useTranslation from '../hooks/useTranslation'
+
+import {
+  dashboardTranslations,
+} from '../i18n/dashboardTranslations'
 
 const COLORS = [
   '#123D2B',
@@ -44,34 +48,11 @@ const COLORS = [
   '#B5C99A',
 ]
 
-const quickLinks = [
-  {
-    title: 'Crop Intelligence',
-    description: 'Explore agricultural crop information.',
-    path: '/dashboard/crops',
-    icon: Wheat,
-  },
-  {
-    title: 'Regional Insights',
-    description: 'Explore provinces and districts.',
-    path: '/dashboard/regions',
-    icon: Map,
-  },
-  {
-    title: 'Seasonal Planning',
-    description: 'Explore agricultural seasons.',
-    path: '/dashboard/seasons',
-    icon: CalendarDays,
-  },
-  {
-    title: 'Data Analytics',
-    description: 'Explore data visualizations.',
-    path: '/dashboard/analytics',
-    icon: ChartColumn,
-  },
-]
-
 export default function Dashboard() {
+  const { language } = useTranslation()
+
+  const text = dashboardTranslations[language]
+
   const {
     provinces,
     districts,
@@ -88,36 +69,67 @@ export default function Dashboard() {
     ).length,
   }))
 
+  const quickLinks = [
+    {
+      title: text.crops,
+      description: text.cropsDescription,
+      path: '/dashboard/crops',
+      icon: Wheat,
+    },
+    {
+      title: text.regions,
+      description: text.regionsDescription,
+      path: '/dashboard/regions',
+      icon: Map,
+    },
+    {
+      title: text.seasons,
+      description: text.seasonsDescription,
+      path: '/dashboard/seasons',
+      icon: CalendarDays,
+    },
+    {
+      title: text.analytics,
+      description: text.analyticsDescription,
+      path: '/dashboard/analytics',
+      icon: ChartColumn,
+    },
+  ]
+
   return (
     <div className="mx-auto max-w-[1600px] p-5 md:p-8">
 
       {/* Welcome banner */}
+
       <section className="relative overflow-hidden rounded-3xl bg-[#123D2B] p-7 text-white md:p-10">
 
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#4C956C]/30 blur-3xl" />
 
         <div className="relative z-10">
 
-          <p className="text-xs font-semibold tracking-widest text-[#D9ED92]">
-            AGRILANKA INTELLIGENCE PLATFORM
+          <p className="text-xs font-semibold text-[#D9ED92]">
+            {text.platform}
           </p>
 
-          <h1 className="mt-4 text-3xl font-bold md:text-5xl">
-            Agricultural Overview
+          <h1 className="mt-4 break-words text-3xl font-bold leading-relaxed md:text-5xl">
+            {text.heading}
           </h1>
 
           <p className="mt-4 max-w-xl leading-relaxed text-white/70">
-            Explore Sri Lanka's agricultural landscape
-            through official data, regional insights and
-            intelligent visualizations.
+            {text.description}
           </p>
 
           <Link
             to="/dashboard/regions"
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D9ED92] px-5 py-3 text-sm font-semibold text-[#123D2B] transition hover:bg-white"
           >
-            Explore Regions
-            <ArrowUpRight size={18} />
+            {text.exploreRegions}
+
+            <ArrowUpRight
+              size={18}
+              className="shrink-0"
+            />
+
           </Link>
 
         </div>
@@ -125,16 +137,19 @@ export default function Dashboard() {
       </section>
 
       {/* Section heading */}
+
       <div className="mb-5 mt-8 flex flex-wrap items-center justify-between gap-4">
 
         <div>
+
           <h2 className="text-2xl font-bold text-[#123D2B]">
-            Platform Overview
+            {text.overview}
           </h2>
 
           <p className="mt-1 text-sm text-gray-500">
-            Official geographical statistics
+            {text.statistics}
           </p>
+
         </div>
 
         <button
@@ -143,46 +158,54 @@ export default function Dashboard() {
           disabled={loading}
           className="flex items-center gap-2 rounded-xl border border-green-900/10 bg-white px-4 py-3 text-sm font-medium transition hover:bg-green-50 disabled:opacity-50"
         >
+
           <RefreshCw
             size={17}
             className={loading ? 'animate-spin' : ''}
           />
-          Refresh Data
+
+          {text.refresh}
+
         </button>
 
       </div>
 
-      {/* Loading */}
+      {/* Loading state */}
+
       {loading ? (
 
         <div
           role="status"
-          className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl bg-white"
+          className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl bg-white p-6 text-center"
         >
+
           <LoaderCircle
             size={42}
             className="animate-spin text-[#4C956C]"
           />
 
           <p className="font-medium">
-            Loading dashboard data...
+            {text.loading}
           </p>
+
         </div>
 
       ) : error ? (
 
-        /* Error */
+        /* Error state */
+
         <div
           role="alert"
           className="rounded-2xl border border-red-200 bg-white p-10 text-center"
         >
+
           <AlertCircle
             size={42}
             className="mx-auto text-red-500"
           />
 
           <h2 className="mt-4 text-xl font-bold">
-            Unable to load dashboard
+            {text.error}
           </h2>
 
           <p className="mt-2 text-sm text-gray-500">
@@ -194,63 +217,71 @@ export default function Dashboard() {
             onClick={refresh}
             className="mt-5 rounded-xl bg-[#123D2B] px-6 py-3 text-white"
           >
-            Try Again
+            {text.retry}
           </button>
+
         </div>
 
       ) : (
 
         <>
+
           {/* Statistics */}
+
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
             <StatCard
               icon={<Map size={25} />}
-              title="Total Provinces"
+              title={text.totalProvinces}
               value={String(provinces.length).padStart(2, '0')}
-              description="Administrative provinces"
+              description={text.provinceDescription}
             />
 
             <StatCard
               icon={<MapPin size={25} />}
-              title="Total Districts"
+              title={text.totalDistricts}
               value={String(districts.length).padStart(2, '0')}
-              description="District records"
+              description={text.districtDescription}
             />
 
             <StatCard
               icon={<Database size={25} />}
-              title="Connected Endpoints"
+              title={text.endpoints}
               value="02"
-              description="Verified public APIs"
+              description={text.endpointDescription}
             />
 
             <StatCard
               icon={<Globe size={25} />}
-              title="Data Provider"
+              title={text.provider}
               value="DOA"
-              description="Department of Agriculture"
+              description={text.department}
             />
 
           </div>
 
           {/* Charts */}
+
           <div className="mt-7 grid gap-6 xl:grid-cols-5">
 
             {/* Bar chart */}
+
             <section className="min-w-0 rounded-2xl border border-green-900/10 bg-white p-5 shadow-sm xl:col-span-3">
 
               <h2 className="text-xl font-bold text-[#123D2B]">
-                District Distribution
+                {text.distribution}
               </h2>
 
               <p className="mt-2 text-sm text-gray-500">
-                Number of districts in each province
+                {text.distributionDescription}
               </p>
 
               <div className="mt-6 h-[340px] w-full">
 
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer
+                  width="100%"
+                  height="100%"
+                >
 
                   <BarChart
                     data={chartData}
@@ -296,7 +327,7 @@ export default function Dashboard() {
 
                     <Bar
                       dataKey="districts"
-                      name="Districts"
+                      name={text.districts}
                       fill="#4C956C"
                       radius={[6, 6, 0, 0]}
                     />
@@ -310,19 +341,23 @@ export default function Dashboard() {
             </section>
 
             {/* Pie chart */}
+
             <section className="min-w-0 rounded-2xl border border-green-900/10 bg-white p-5 shadow-sm xl:col-span-2">
 
               <h2 className="text-xl font-bold text-[#123D2B]">
-                Regional Composition
+                {text.composition}
               </h2>
 
               <p className="mt-2 text-sm text-gray-500">
-                Share of districts by province
+                {text.compositionDescription}
               </p>
 
               <div className="relative mt-4 h-[250px] w-full">
 
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer
+                  width="100%"
+                  height="100%"
+                >
 
                   <PieChart>
 
@@ -339,10 +374,12 @@ export default function Dashboard() {
                     >
 
                       {chartData.map((entry, index) => (
+
                         <Cell
                           key={entry.name}
                           fill={COLORS[index % COLORS.length]}
                         />
+
                       ))}
 
                     </Pie>
@@ -360,7 +397,7 @@ export default function Dashboard() {
                   </span>
 
                   <span className="text-xs text-gray-500">
-                    Districts
+                    {text.districts}
                   </span>
 
                 </div>
@@ -399,33 +436,41 @@ export default function Dashboard() {
           </div>
 
           {/* API status */}
+
           <section className="mt-7 rounded-2xl border border-green-200 bg-white p-6">
 
             <div className="flex flex-wrap items-center justify-between gap-4">
 
               <div className="flex items-center gap-4">
 
-                <div className="rounded-xl bg-green-50 p-3 text-[#4C956C]">
+                <div className="shrink-0 rounded-xl bg-green-50 p-3 text-[#4C956C]">
+
                   <Database size={25} />
+
                 </div>
 
                 <div>
+
                   <h3 className="font-bold text-[#123D2B]">
-                    Official API Connection
+                    {text.apiConnection}
                   </h3>
 
                   <p className="mt-1 text-sm text-gray-500">
-                    Department of Agriculture — CROPIX API
+                    {text.apiDescription}
                   </p>
+
                 </div>
 
               </div>
 
               <div className="flex items-center gap-2 rounded-full bg-green-50 px-4 py-2 text-sm font-medium text-green-700">
 
-                <CheckCircle2 size={17} />
+                <CheckCircle2
+                  size={17}
+                  className="shrink-0"
+                />
 
-                Data Loaded
+                {text.loaded}
 
               </div>
 
@@ -438,14 +483,15 @@ export default function Dashboard() {
       )}
 
       {/* Quick access */}
+
       <section className="mt-9">
 
         <h2 className="text-2xl font-bold text-[#123D2B]">
-          Explore Platform
+          {text.explorePlatform}
         </h2>
 
         <p className="mt-2 text-sm text-gray-500">
-          Access agricultural intelligence modules
+          {text.exploreDescription}
         </p>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -455,6 +501,7 @@ export default function Dashboard() {
             const Icon = item.icon
 
             return (
+
               <Link
                 key={item.path}
                 to={item.path}
@@ -464,7 +511,9 @@ export default function Dashboard() {
                 <div className="flex items-center justify-between">
 
                   <div className="rounded-xl bg-green-50 p-3 text-[#4C956C]">
+
                     <Icon size={25} />
+
                   </div>
 
                   <ArrowUpRight
@@ -474,7 +523,7 @@ export default function Dashboard() {
 
                 </div>
 
-                <h3 className="mt-5 font-bold text-[#123D2B]">
+                <h3 className="mt-5 font-bold leading-relaxed text-[#123D2B]">
                   {item.title}
                 </h3>
 
@@ -483,6 +532,7 @@ export default function Dashboard() {
                 </p>
 
               </Link>
+
             )
           })}
 
@@ -506,12 +556,15 @@ function StatCard({
   description: string
 }) {
   return (
+
     <div className="rounded-2xl border border-green-900/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
 
       <div className="flex items-center justify-between">
 
         <div className="rounded-xl bg-green-50 p-3 text-[#4C956C]">
+
           {icon}
+
         </div>
 
         <ArrowUpRight
@@ -521,7 +574,7 @@ function StatCard({
 
       </div>
 
-      <p className="mt-5 text-sm font-medium text-gray-500">
+      <p className="mt-5 text-sm font-medium leading-relaxed text-gray-500">
         {title}
       </p>
 
@@ -529,10 +582,11 @@ function StatCard({
         {value}
       </h3>
 
-      <p className="mt-2 text-xs text-gray-400">
+      <p className="mt-2 text-xs leading-relaxed text-gray-400">
         {description}
       </p>
 
     </div>
+
   )
 }

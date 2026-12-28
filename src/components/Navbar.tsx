@@ -8,16 +8,34 @@ import {
   X,
 } from 'lucide-react'
 
-const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Crops', path: '/crops' },
-  { name: 'Regions', path: '/regions' },
-  { name: 'Seasons', path: '/seasons' },
-  { name: 'About', path: '/about' },
+import LanguageSwitcher from './LanguageSwitcher'
+import useTranslation from '../hooks/useTranslation'
+
+import type {
+  TranslationKey,
+} from '../i18n/translations'
+
+const navLinks: {
+  name: TranslationKey
+  path: string
+}[] = [
+  { name: 'home', path: '/' },
+  { name: 'crops', path: '/crops' },
+  { name: 'regions', path: '/regions' },
+  { name: 'seasons', path: '/seasons' },
+  { name: 'about', path: '/about' },
 ]
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const { t, language } = useTranslation()
+
+  const tagline = {
+    en: 'AGRICULTURAL INTELLIGENCE',
+    si: 'කෘෂිකාර්මික බුද්ධි තොරතුරු',
+    ta: 'விவசாய நுண்ணறிவு',
+  }[language]
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -26,7 +44,9 @@ export default function Navbar() {
       }
     }
 
-    const desktop = window.matchMedia('(min-width: 1024px)')
+    const desktop = window.matchMedia(
+      '(min-width: 1280px)'
+    )
 
     function handleResize() {
       if (desktop.matches) {
@@ -34,12 +54,26 @@ export default function Navbar() {
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
-    desktop.addEventListener('change', handleResize)
+    window.addEventListener(
+      'keydown',
+      handleKeyDown
+    )
+
+    desktop.addEventListener(
+      'change',
+      handleResize
+    )
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      desktop.removeEventListener('change', handleResize)
+      window.removeEventListener(
+        'keydown',
+        handleKeyDown
+      )
+
+      desktop.removeEventListener(
+        'change',
+        handleResize
+      )
     }
   }, [])
 
@@ -47,7 +81,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-green-900/10 bg-[#F6F8F2]/90 backdrop-blur-xl">
 
       <nav
-        aria-label="Main navigation"
+        aria-label={t('home')}
         className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6"
       >
 
@@ -72,15 +106,17 @@ export default function Navbar() {
               AgriLanka
             </h1>
 
-            <p className="text-[8px] font-semibold tracking-widest text-[#4C956C] sm:text-[9px]">
-              AGRICULTURAL INTELLIGENCE
+            <p className="text-[8px] font-semibold text-[#4C956C] sm:text-[9px]">
+              {tagline}
             </p>
 
           </div>
 
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        {/* Desktop navigation */}
+
+        <div className="hidden items-center gap-5 xl:flex">
 
           {navLinks.map((link) => (
 
@@ -96,31 +132,45 @@ export default function Navbar() {
                 }`
               }
             >
-
-              {link.name}
-
+              {t(link.name)}
             </NavLink>
 
           ))}
 
         </div>
 
-        <Link
-          to="/dashboard"
-          className="hidden items-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#24573D] hover:shadow-lg lg:flex"
-        >
+        {/* Desktop actions */}
 
-          Dashboard
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
 
-          <ArrowUpRight size={17} />
+          <LanguageSwitcher />
 
-        </Link>
+          <Link
+            to="/dashboard"
+            className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#24573D] hover:shadow-lg"
+          >
+
+            {t('dashboard')}
+
+            <ArrowUpRight size={17} />
+
+          </Link>
+
+        </div>
+
+        {/* Mobile menu button */}
 
         <button
           type="button"
-          onClick={() => setMenuOpen((previous) => !previous)}
-          className="shrink-0 rounded-lg p-2 text-[#123D2B] lg:hidden"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() =>
+            setMenuOpen((previous) => !previous)
+          }
+          className="shrink-0 rounded-lg p-2 text-[#123D2B] xl:hidden"
+          aria-label={
+            menuOpen
+              ? 'Close menu'
+              : 'Open menu'
+          }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
         >
@@ -133,12 +183,24 @@ export default function Navbar() {
 
       </nav>
 
+      {/* Mobile navigation */}
+
       {menuOpen && (
 
         <div
           id="mobile-navigation"
-          className="max-h-[75dvh] overflow-y-auto border-t border-green-900/10 px-4 py-5 lg:hidden"
+          className="max-h-[75dvh] overflow-y-auto border-t border-green-900/10 px-4 py-5 xl:hidden"
         >
+
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3">
+
+            <span className="text-sm font-semibold text-[#123D2B]">
+              {t('language')}
+            </span>
+
+            <LanguageSwitcher />
+
+          </div>
 
           <div className="flex flex-col gap-2">
 
@@ -158,7 +220,7 @@ export default function Navbar() {
                 }
               >
 
-                {link.name}
+                {t(link.name)}
 
               </NavLink>
 
@@ -170,7 +232,7 @@ export default function Navbar() {
               className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 font-semibold text-white"
             >
 
-              Dashboard
+              {t('dashboard')}
 
               <ArrowUpRight size={18} />
 

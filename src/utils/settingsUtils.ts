@@ -26,6 +26,13 @@ export function loadSettings(): UserSettings {
       rowsPerPage: [10, 25, 50, 100].includes(parsed.rowsPerPage)
         ? parsed.rowsPerPage
         : DEFAULT_SETTINGS.rowsPerPage,
+
+      language:
+        parsed.language === 'en' ||
+        parsed.language === 'si' ||
+        parsed.language === 'ta'
+          ? parsed.language
+          : DEFAULT_SETTINGS.language,
     }
   } catch {
     return { ...DEFAULT_SETTINGS }
@@ -51,4 +58,10 @@ export function applyTheme(theme: UserSettings['theme']) {
 
   document.documentElement.style.colorScheme =
     dark ? 'dark' : 'light'
+}
+
+export function applyLanguage(
+  language: UserSettings['language']
+) {
+  document.documentElement.lang = language
 }

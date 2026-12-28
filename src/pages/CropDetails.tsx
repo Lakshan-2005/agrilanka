@@ -26,9 +26,17 @@ import {
   CircleCheck,
 } from 'lucide-react'
 
+import type { LucideIcon } from 'lucide-react'
+
 import CropImage from '../components/CropImage'
 import CropInfoCard from '../components/CropInfoCard'
+
 import useCropDetails from '../hooks/useCropDetails'
+import useTranslation from '../hooks/useTranslation'
+
+import {
+  cropDetailsTranslations,
+} from '../i18n/cropDetailsTranslations'
 
 import {
   resolveCropValue,
@@ -38,6 +46,9 @@ import {
 export default function CropDetails() {
   const { cropId } = useParams()
   const location = useLocation()
+
+  const { language } = useTranslation()
+  const text = cropDetailsTranslations[language]
 
   const { crop, loading, error, refresh } =
     useCropDetails(cropId || '')
@@ -50,7 +61,10 @@ export default function CropDetails() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4">
+      <div
+        role="status"
+        className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-6 text-center"
+      >
 
         <LoaderCircle
           size={44}
@@ -58,11 +72,11 @@ export default function CropDetails() {
         />
 
         <h2 className="text-xl font-semibold text-[#123D2B]">
-          Loading Crop Information
+          {text.loading}
         </h2>
 
         <p className="text-sm text-gray-500">
-          Retrieving official agricultural data...
+          {text.retrieving}
         </p>
 
       </div>
@@ -73,7 +87,10 @@ export default function CropDetails() {
 
   if (error || !crop) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-5 px-6 text-center">
+      <div
+        role="alert"
+        className="flex min-h-[70vh] flex-col items-center justify-center gap-5 px-6 text-center"
+      >
 
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-50">
 
@@ -85,26 +102,30 @@ export default function CropDetails() {
         </div>
 
         <h2 className="text-2xl font-bold text-[#123D2B]">
-          Unable to load crop details
+          {text.error}
         </h2>
 
         <p className="max-w-md text-gray-500">
-          {error || 'Crop information is unavailable.'}
+          {text.unavailable}
         </p>
 
         <button
+          type="button"
           onClick={refresh}
           className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-6 py-3 text-white transition-colors hover:bg-[#4C956C]"
         >
+
           <RefreshCw size={17} />
-          Try Again
+
+          {text.retry}
+
         </button>
 
         <Link
           to={backPath}
           className="text-sm font-medium text-[#4C956C] hover:underline"
         >
-          Back to Crop Explorer
+          {text.back}
         </Link>
 
       </div>
@@ -197,15 +218,15 @@ export default function CropDetails() {
 
   const additionalInformation = [
     {
-      label: 'Multiple Harvests',
+      label: text.multipleHarvests,
       value: crop.isMultiPick,
     },
     {
-      label: 'Microgreen Available',
+      label: text.microgreen,
       value: crop.microGreenAvailable,
     },
     {
-      label: 'Plantation Crop',
+      label: text.plantation,
       value: crop.isPlantationCrop,
     },
   ]
@@ -223,16 +244,26 @@ export default function CropDetails() {
             to={backPath}
             className="flex items-center gap-2 text-sm font-medium text-[#4C956C] transition-colors hover:text-[#123D2B]"
           >
-            <ArrowLeft size={18} />
-            Back to Crop Explorer
+
+            <ArrowLeft
+              size={18}
+              className="shrink-0"
+            />
+
+            {text.back}
+
           </Link>
 
           <button
+            type="button"
             onClick={refresh}
             className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm transition-colors hover:bg-gray-50"
           >
+
             <RefreshCw size={16} />
-            Refresh Data
+
+            {text.refresh}
+
           </button>
 
         </div>
@@ -249,36 +280,43 @@ export default function CropDetails() {
               className="min-h-[300px] lg:min-h-[450px]"
             />
 
-            <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
+            <div className="min-w-0 flex flex-col justify-center p-6 sm:p-8 lg:p-12">
 
               <div className="mb-5 flex flex-wrap gap-2">
 
                 <span className="rounded-full bg-[#E8F0E3] px-4 py-2 text-xs font-semibold text-[#4C956C]">
 
                   {crop.cropSubCategoryDTO?.cropCategoryDTO?.description ||
-                    'Agricultural Crop'}
+                    text.agriculturalCrop}
 
                 </span>
 
                 <span className="rounded-full bg-[#123D2B] px-4 py-2 text-xs font-semibold text-white">
 
-                  {crop.cropType || 'Unclassified'}
+                  {crop.cropType ||
+                    text.unclassified}
 
                 </span>
 
               </div>
 
-              <p className="mb-3 text-sm font-semibold tracking-widest text-[#4C956C]">
-                CROP ID: {crop.cropId}
+              <p className="mb-3 text-sm font-semibold text-[#4C956C]">
+
+                {text.cropId}: {crop.cropId}
+
               </p>
 
               <h1 className="break-words text-4xl font-bold text-[#123D2B] md:text-5xl">
+
                 {crop.description}
+
               </h1>
 
               <p className="mt-3 text-xl italic text-gray-500">
+
                 {crop.scientificName ||
-                  'Scientific name unavailable'}
+                  text.scientificUnavailable}
+
               </p>
 
               <div className="my-7 border-t border-gray-100" />
@@ -288,11 +326,14 @@ export default function CropDetails() {
                 <div>
 
                   <p className="text-sm text-gray-500">
-                    Botanical Family
+                    {text.family}
                   </p>
 
                   <p className="mt-1 break-words font-semibold text-[#123D2B]">
-                    {crop.family || 'Not available'}
+
+                    {crop.family ||
+                      text.notAvailable}
+
                   </p>
 
                 </div>
@@ -300,12 +341,14 @@ export default function CropDetails() {
                 <div>
 
                   <p className="text-sm text-gray-500">
-                    Subcategory
+                    {text.subcategory}
                   </p>
 
                   <p className="mt-1 break-words font-semibold text-[#123D2B]">
+
                     {crop.cropSubCategoryDTO?.description ||
-                      'Not available'}
+                      text.notAvailable}
+
                   </p>
 
                 </div>
@@ -314,10 +357,13 @@ export default function CropDetails() {
 
               <div className="mt-8 flex items-center gap-2 text-sm text-[#4C956C]">
 
-                <ShieldCheck size={18} />
+                <ShieldCheck
+                  size={18}
+                  className="shrink-0"
+                />
 
                 <span>
-                  Official Department of Agriculture crop record
+                  {text.officialRecord}
                 </span>
 
               </div>
@@ -340,23 +386,29 @@ export default function CropDetails() {
 
                 <Database
                   size={22}
-                  className="text-[#4C956C]"
+                  className="shrink-0 text-[#4C956C]"
                 />
 
                 <h2 className="text-lg font-semibold text-[#123D2B]">
-                  Official Data Availability
+
+                  {text.availability}
+
                 </h2>
 
               </div>
 
-              <p className="mt-2 text-sm text-gray-500">
-                Availability of nine agricultural information fields
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">
+
+                {text.availabilityDescription}
+
               </p>
 
             </div>
 
             <span className="text-4xl font-bold text-[#4C956C]">
+
               {completeness}%
+
             </span>
 
           </div>
@@ -364,7 +416,7 @@ export default function CropDetails() {
           <div
             className="mt-6 h-3 overflow-hidden rounded-full bg-gray-100"
             role="progressbar"
-            aria-label="Official API data availability"
+            aria-label={text.availability}
             aria-valuenow={completeness}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -385,18 +437,25 @@ export default function CropDetails() {
 
               <div className="flex items-center gap-2 text-sm text-green-700">
 
-                <CircleCheck size={17} />
+                <CircleCheck
+                  size={17}
+                  className="shrink-0"
+                />
 
-                Available
+                {text.available}
 
               </div>
 
               <p className="mt-2 text-3xl font-bold text-green-800">
+
                 {officialCount}
+
               </p>
 
               <p className="mt-1 text-xs text-green-700">
-                Official API fields
+
+                {text.officialFields}
+
               </p>
 
             </div>
@@ -405,18 +464,25 @@ export default function CropDetails() {
 
               <div className="flex items-center gap-2 text-sm text-gray-600">
 
-                <Info size={17} />
+                <Info
+                  size={17}
+                  className="shrink-0"
+                />
 
-                Unavailable
+                {text.missing}
 
               </div>
 
               <p className="mt-2 text-3xl font-bold text-gray-700">
+
                 {unavailableCount}
+
               </p>
 
               <p className="mt-1 text-xs text-gray-500">
-                Missing API fields
+
+                {text.missingFields}
+
               </p>
 
             </div>
@@ -431,10 +497,9 @@ export default function CropDetails() {
             />
 
             <p className="text-sm leading-relaxed text-gray-600">
-              This indicator measures the availability of
-              nine agricultural information fields, not
-              scientific accuracy. Missing values are not
-              estimated or manually generated.
+
+              {text.completenessNote}
+
             </p>
 
           </div>
@@ -445,41 +510,33 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <Leaf
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Environmental Conditions
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={Leaf}
+            title={text.environmental}
+          />
 
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
             <CropInfoCard
-              title="Optimum Temperature"
+              title={text.temperature}
               icon={Thermometer}
               {...temperature}
             />
 
             <CropInfoCard
-              title="Annual Rainfall"
+              title={text.rainfall}
               icon={Droplets}
               {...rainfall}
             />
 
             <CropInfoCard
-              title="Altitude"
+              title={text.altitude}
               icon={Mountain}
               {...altitude}
             />
 
             <CropInfoCard
-              title="Soil Type"
+              title={text.soilType}
               icon={Layers}
               {...soil}
             />
@@ -492,29 +549,21 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <Layers
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Soil Requirements
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={Layers}
+            title={text.soilRequirements}
+          />
 
           <div className="grid gap-5 sm:grid-cols-2">
 
             <CropInfoCard
-              title="Soil pH Range"
+              title={text.soilPH}
               icon={FlaskConical}
               {...soilPH}
             />
 
             <CropInfoCard
-              title="Soil Characteristics"
+              title={text.soilCharacteristics}
               icon={Layers}
               {...soilCharacteristics}
             />
@@ -527,29 +576,21 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <Sprout
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Cultivation & Harvesting
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={Sprout}
+            title={text.cultivation}
+          />
 
           <div className="grid gap-5 sm:grid-cols-2">
 
             <CropInfoCard
-              title="Nursery Establishment Period"
+              title={text.nursery}
               icon={CalendarDays}
               {...nursery}
             />
 
             <CropInfoCard
-              title="Harvesting"
+              title={text.harvesting}
               icon={Wheat}
               {...harvesting}
             />
@@ -562,21 +603,13 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <MapPin
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Suitable Cultivation Regions
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={MapPin}
+            title={text.regions}
+          />
 
           <CropInfoCard
-            title="Suitable Cultivation Areas"
+            title={text.areas}
             icon={MapPin}
             {...cultivationAreas}
           />
@@ -587,18 +620,10 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <ShieldCheck
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Reported Crop Pests
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={ShieldCheck}
+            title={text.pests}
+          />
 
           {pests.length > 0 ? (
 
@@ -621,19 +646,26 @@ export default function CropDetails() {
                   </div>
 
                   <h3 className="font-semibold text-[#123D2B]">
+
                     {pest.pestName}
+
                   </h3>
 
                   <p className="mt-2 text-sm italic text-gray-500">
+
                     {pest.scientificName ||
-                      'Scientific name unavailable'}
+                      text.scientificUnavailable}
+
                   </p>
 
                   <div className="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3 text-xs text-green-700">
 
-                    <Database size={13} />
+                    <Database
+                      size={13}
+                      className="shrink-0"
+                    />
 
-                    Official API data
+                    {text.officialData}
 
                   </div>
 
@@ -661,13 +693,15 @@ export default function CropDetails() {
                 <div>
 
                   <h3 className="font-semibold text-gray-600">
-                    No pest records provided
+
+                    {text.noPests}
+
                   </h3>
 
                   <p className="mt-2 text-sm leading-relaxed text-gray-500">
-                    The official API has not supplied pest
-                    records for this crop. This does not
-                    mean the crop is free from pests.
+
+                    {text.pestNote}
+
                   </p>
 
                 </div>
@@ -684,18 +718,10 @@ export default function CropDetails() {
 
         <section className="mt-10">
 
-          <div className="mb-5 flex items-center gap-3">
-
-            <Info
-              size={25}
-              className="text-[#4C956C]"
-            />
-
-            <h2 className="text-2xl font-bold text-[#123D2B]">
-              Additional Crop Information
-            </h2>
-
-          </div>
+          <SectionHeading
+            icon={Info}
+            title={text.additional}
+          />
 
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
 
@@ -703,15 +729,17 @@ export default function CropDetails() {
 
               <div
                 key={item.label}
-                className="flex items-center justify-between gap-4 border-b border-gray-100 py-5 last:border-0"
+                className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 py-5 last:border-0"
               >
 
                 <span className="text-sm font-medium text-[#123D2B] sm:text-base">
+
                   {item.label}
+
                 </span>
 
                 <span
-                  className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm ${
                     item.value === true
                       ? 'bg-green-100 text-green-700'
                       : item.value === false
@@ -721,10 +749,10 @@ export default function CropDetails() {
                 >
 
                   {item.value === true
-                    ? 'Yes'
+                    ? text.yes
                     : item.value === false
-                      ? 'No'
-                      : 'Not available'}
+                      ? text.no
+                      : text.notAvailable}
 
                 </span>
 
@@ -753,12 +781,16 @@ export default function CropDetails() {
 
             <div>
 
-              <p className="text-xs font-medium uppercase tracking-widest text-[#D9ED92]">
-                Agricultural Intelligence
+              <p className="text-xs font-medium text-[#D9ED92]">
+
+                {text.intelligence}
+
               </p>
 
               <h2 className="mt-1 text-xl font-semibold">
-                Official Data Source
+
+                {text.officialSource}
+
               </h2>
 
             </div>
@@ -766,11 +798,9 @@ export default function CropDetails() {
           </div>
 
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-white/70">
-            All agricultural information displayed on this
-            page is retrieved from the CROPIX API provided
-            by the Department of Agriculture, Sri Lanka.
-            Information that is not supplied by the API is
-            clearly marked as unavailable.
+
+            {text.sourceDescription}
+
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -778,11 +808,15 @@ export default function CropDetails() {
             <div className="rounded-xl border border-white/10 bg-white/5 p-4">
 
               <p className="text-xs text-white/60">
-                Data Provider
+
+                {text.provider}
+
               </p>
 
               <p className="mt-2 text-sm font-semibold">
-                Department of Agriculture, Sri Lanka
+
+                {text.department}
+
               </p>
 
             </div>
@@ -790,11 +824,15 @@ export default function CropDetails() {
             <div className="rounded-xl border border-white/10 bg-white/5 p-4">
 
               <p className="text-xs text-white/60">
-                Data Integration
+
+                {text.integration}
+
               </p>
 
               <p className="mt-2 text-sm font-semibold">
+
                 CROPIX REST API
+
               </p>
 
             </div>
@@ -809,8 +847,14 @@ export default function CropDetails() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#D9ED92] px-5 py-3 text-sm font-semibold text-[#123D2B] transition-colors hover:bg-white"
             >
-              Official API Portal
-              <ExternalLink size={15} />
+
+              {text.apiPortal}
+
+              <ExternalLink
+                size={15}
+                className="shrink-0"
+              />
+
             </a>
 
             <a
@@ -819,8 +863,14 @@ export default function CropDetails() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
-              Department of Agriculture
-              <ExternalLink size={15} />
+
+              {text.departmentWebsite}
+
+              <ExternalLink
+                size={15}
+                className="shrink-0"
+              />
+
             </a>
 
           </div>
@@ -835,8 +885,14 @@ export default function CropDetails() {
             to={backPath}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123D2B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4C956C]"
           >
-            <ArrowLeft size={17} />
-            Explore More Crops
+
+            <ArrowLeft
+              size={17}
+              className="shrink-0"
+            />
+
+            {text.exploreMore}
+
           </Link>
 
         </div>
@@ -844,5 +900,32 @@ export default function CropDetails() {
       </div>
 
     </main>
+  )
+}
+
+function SectionHeading({
+  icon: Icon,
+  title,
+}: {
+  icon: LucideIcon
+  title: string
+}) {
+  return (
+
+    <div className="mb-5 flex items-center gap-3">
+
+      <Icon
+        size={25}
+        className="shrink-0 text-[#4C956C]"
+      />
+
+      <h2 className="text-2xl font-bold leading-relaxed text-[#123D2B]">
+
+        {title}
+
+      </h2>
+
+    </div>
+
   )
 }

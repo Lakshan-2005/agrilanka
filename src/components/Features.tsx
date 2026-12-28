@@ -1,4 +1,3 @@
-
 import {
   Sprout,
   MapPin,
@@ -8,41 +7,51 @@ import {
 } from 'lucide-react'
 
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
 
-const features = [
-  {
-    title: 'Crop Intelligence',
-    description:
-      'Explore agricultural crops and cultivation information.',
-    icon: Sprout,
-    path: '/crops',
-  },
-  {
-    title: 'Regional Insights',
-    description:
-      'Discover agriculture across different regions of Sri Lanka.',
-    icon: MapPin,
-    path: '/regions',
-  },
-  {
-    title: 'Seasonal Planning',
-    description:
-      'Explore agricultural seasons and cultivation periods.',
-    icon: CalendarDays,
-    path: '/seasons',
-  },
-  {
-    title: 'Data Analytics',
-    description:
-      'Understand agricultural data through interactive visualizations.',
-    icon: ChartNoAxesCombined,
-    path: '/dashboard',
-  },
-]
+import {
+  motion,
+  useReducedMotion,
+} from 'motion/react'
+
+import useTranslation from '../hooks/useTranslation'
+
+import {
+  homeTranslations,
+} from '../i18n/homeTranslations'
 
 export default function Features() {
   const reduceMotion = useReducedMotion()
+
+  const { language } = useTranslation()
+
+  const text = homeTranslations[language]
+
+  const features = [
+    {
+      title: text.cropTitle,
+      description: text.cropFeature,
+      icon: Sprout,
+      path: '/crops',
+    },
+    {
+      title: text.regionTitle,
+      description: text.regionFeature,
+      icon: MapPin,
+      path: '/regions',
+    },
+    {
+      title: text.seasonTitle,
+      description: text.seasonFeature,
+      icon: CalendarDays,
+      path: '/seasons',
+    },
+    {
+      title: text.analyticsTitle,
+      description: text.analyticsFeature,
+      icon: ChartNoAxesCombined,
+      path: '/dashboard/analytics',
+    },
+  ]
 
   return (
     <section className="bg-white px-6 py-24">
@@ -50,24 +59,25 @@ export default function Features() {
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
+
         <div className="mb-14 text-center">
 
-          <p className="text-xs font-bold tracking-[0.25em] text-[#4C956C]">
-            EXPLORE OUR PLATFORM
+          <p className="text-xs font-bold text-[#4C956C]">
+            {text.featureBadge}
           </p>
 
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-[#123D2B] md:text-5xl">
-            Agriculture meets intelligence.
+          <h2 className="mt-4 text-4xl font-bold leading-relaxed text-[#123D2B] md:text-5xl">
+            {text.featureHeading}
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-gray-500">
-            Discover the tools designed for a smarter
-            agricultural future.
+            {text.featureDescription}
           </p>
 
         </div>
 
         {/* Feature cards */}
+
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
           {features.map((feature, index) => {
@@ -75,7 +85,7 @@ export default function Features() {
 
             return (
               <motion.div
-                key={feature.title}
+                key={feature.path}
                 initial={{
                   opacity: 0,
                   y: reduceMotion ? 0 : 30,
@@ -97,29 +107,27 @@ export default function Features() {
                   className="group flex h-full flex-col rounded-3xl border border-green-900/10 bg-[#F6F8F2] p-7 transition-all duration-300 hover:border-[#4C956C] hover:shadow-xl"
                 >
 
-                  {/* Feature icon */}
                   <div className="mb-6 w-fit rounded-2xl bg-[#D9ED92]/40 p-4 text-[#123D2B] transition-colors group-hover:bg-[#123D2B] group-hover:text-white">
+
                     <Icon size={28} />
+
                   </div>
 
-                  {/* Feature title */}
-                  <h3 className="text-xl font-bold text-[#123D2B]">
+                  <h3 className="break-words text-xl font-bold leading-relaxed text-[#123D2B]">
                     {feature.title}
                   </h3>
 
-                  {/* Feature description */}
                   <p className="mb-8 mt-3 flex-1 text-sm leading-relaxed text-gray-500">
                     {feature.description}
                   </p>
 
-                  {/* Navigation link */}
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#4C956C]">
 
-                    Explore feature
+                    {text.exploreFeature}
 
                     <ArrowRight
                       size={16}
-                      className="transition-transform group-hover:translate-x-1"
+                      className="shrink-0 transition-transform group-hover:translate-x-1"
                     />
 
                   </div>

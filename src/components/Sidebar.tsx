@@ -14,39 +14,51 @@ import {
   X,
 } from 'lucide-react'
 
-const navigation = [
+import type { LucideIcon } from 'lucide-react'
+
+import useTranslation from '../hooks/useTranslation'
+
+import type {
+  TranslationKey,
+} from '../i18n/translations'
+
+const navigation: {
+  name: TranslationKey
+  path: string
+  icon: LucideIcon
+}[] = [
   {
-    name: 'Overview',
+    name: 'overview',
     path: '/dashboard',
     icon: LayoutDashboard,
   },
   {
-    name: 'Crops',
+    name: 'crops',
     path: '/dashboard/crops',
     icon: Wheat,
   },
   {
-    name: 'Regions',
+    name: 'regions',
     path: '/dashboard/regions',
     icon: Map,
   },
   {
-    name: 'Seasons',
+    name: 'seasons',
     path: '/dashboard/seasons',
     icon: CalendarDays,
   },
   {
-    name: 'Analytics',
+    name: 'analytics',
     path: '/dashboard/analytics',
     icon: ChartColumn,
   },
   {
-    name: 'Data Explorer',
+    name: 'dataExplorer',
     path: '/dashboard/data-explorer',
     icon: Database,
   },
   {
-    name: 'Settings',
+    name: 'settings',
     path: '/dashboard/settings',
     icon: Settings,
   },
@@ -62,10 +74,34 @@ export default function Sidebar({
   onClose,
 }: SidebarProps) {
 
+  const { t, language } = useTranslation()
+
+  const labels = {
+    en: {
+      workspace: 'WORKSPACE',
+      backToWebsite: 'Back to Website',
+      tagline: 'AGRICULTURAL INTELLIGENCE',
+      version: 'Version',
+    },
+    si: {
+      workspace: 'වැඩ අවකාශය',
+      backToWebsite: 'වෙබ් අඩවියට ආපසු',
+      tagline: 'කෘෂිකාර්මික බුද්ධි තොරතුරු',
+      version: 'අනුවාදය',
+    },
+    ta: {
+      workspace: 'பணியிடம்',
+      backToWebsite: 'இணையதளத்திற்குத் திரும்புக',
+      tagline: 'விவசாய நுண்ணறிவு',
+      version: 'பதிப்பு',
+    },
+  }[language]
+
   useEffect(() => {
     if (!isOpen) return
 
-    const previousOverflow = document.body.style.overflow
+    const previousOverflow =
+      document.body.style.overflow
 
     document.body.style.overflow = 'hidden'
 
@@ -75,7 +111,9 @@ export default function Sidebar({
       }
     }
 
-    const desktop = window.matchMedia('(min-width: 1024px)')
+    const desktop = window.matchMedia(
+      '(min-width: 1024px)'
+    )
 
     function handleResize() {
       if (desktop.matches) {
@@ -83,13 +121,29 @@ export default function Sidebar({
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
-    desktop.addEventListener('change', handleResize)
+    window.addEventListener(
+      'keydown',
+      handleKeyDown
+    )
+
+    desktop.addEventListener(
+      'change',
+      handleResize
+    )
 
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-      desktop.removeEventListener('change', handleResize)
+      document.body.style.overflow =
+        previousOverflow
+
+      window.removeEventListener(
+        'keydown',
+        handleKeyDown
+      )
+
+      desktop.removeEventListener(
+        'change',
+        handleResize
+      )
     }
   }, [isOpen, onClose])
 
@@ -112,6 +166,8 @@ export default function Sidebar({
             : 'invisible -translate-x-full'
         }`}
       >
+
+        {/* Logo */}
 
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 p-5">
 
@@ -136,8 +192,8 @@ export default function Sidebar({
                 AgriLanka
               </h2>
 
-              <p className="text-[9px] tracking-widest text-[#D9ED92]">
-                AGRICULTURAL INTELLIGENCE
+              <p className="text-[9px] text-[#D9ED92]">
+                {labels.tagline}
               </p>
 
             </div>
@@ -155,13 +211,15 @@ export default function Sidebar({
 
         </div>
 
+        {/* Navigation */}
+
         <nav
-          aria-label="Dashboard navigation"
+          aria-label={t('dashboard')}
           className="flex-1 overflow-y-auto overscroll-contain px-4 py-7"
         >
 
-          <p className="mb-4 px-3 text-[11px] font-semibold tracking-widest text-white/40">
-            WORKSPACE
+          <p className="mb-4 px-3 text-[11px] font-semibold text-white/50">
+            {labels.workspace}
           </p>
 
           <div className="space-y-2">
@@ -184,9 +242,14 @@ export default function Sidebar({
                   }
                 >
 
-                  <Icon size={20} className="shrink-0" />
+                  <Icon
+                    size={20}
+                    className="shrink-0"
+                  />
 
-                  <span>{item.name}</span>
+                  <span className="min-w-0 break-words leading-relaxed">
+                    {t(item.name)}
+                  </span>
 
                 </NavLink>
               )
@@ -196,6 +259,8 @@ export default function Sidebar({
 
         </nav>
 
+        {/* Sidebar footer */}
+
         <div className="shrink-0 border-t border-white/10 p-4">
 
           <Link
@@ -204,14 +269,17 @@ export default function Sidebar({
             className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
           >
 
-            <ArrowLeft size={19} />
+            <ArrowLeft
+              size={19}
+              className="shrink-0"
+            />
 
-            Back to Website
+            {labels.backToWebsite}
 
           </Link>
 
           <p className="mt-4 px-4 text-[10px] text-white/40">
-            AgriLanka · Version 1.0
+            AgriLanka · {labels.version} 1.0
           </p>
 
         </div>
