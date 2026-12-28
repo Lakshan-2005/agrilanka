@@ -25,18 +25,17 @@ academic project.
 
 ---
 
-## Live Website
-
-## 🌐 Live Website & Video Demonstration
+## Live Website & Video Demonstration
 
 | Resource | Link |
 |----------|------|
-| 🌱 Live Website | [Launch AgriLanka](https://agrilanka-snowy.vercel.app) |
-| 🎬 Video Demonstration | [Watch on YouTube](https://youtu.be/ensYEAuDL3w) |
-| 💻 Source Code | [GitHub Repository](https://github.com/Lakshan-2005/agrilanka) |
+| Live Website | [Launch AgriLanka](https://agrilanka-snowy.vercel.app) |
+| Video Demonstration | [Watch on YouTube](https://youtu.be/ensYEAuDL3w) |
+| Source Code | [GitHub Repository](https://github.com/Lakshan-2005/agrilanka) |
 
-The application is deployed on Vercel using its
-Hobby hosting plan.
+The application is deployed on Vercel using its Hobby hosting plan.
+
+[![AgriLanka Demo](https://img.youtube.com/vi/ensYEAuDL3w/hqdefault.jpg)](https://youtu.be/ensYEAuDL3w)
 
 ---
 
@@ -673,25 +672,16 @@ functional testing.
 ---
 
 
-## Video Demonstration
-
-Watch the AgriLanka application demonstration on YouTube.
-
-[![AgriLanka Video Demonstration](https://img.youtube.com/vi/ensYEAuDL3w/hqdefault.jpg)](https://youtu.be/ensYEAuDL3w)
-
-[Watch Full Demonstration](https://youtu.be/ensYEAuDL3w)
-
----
 
 ## Screenshots
 
 ### Homepage
 
-![Homepage](docs/screenshots/Homepage.png)
+![AgriLanka Homepage](docs/screenshots/home.png)
 
-### Dashboard
+### Agricultural Dashboard
 
-![Dashboard](docs/screenshots/Dashbord.png)
+![Dashboard](docs/screenshots/dashboard.png)
 
 ### Crop Explorer
 
@@ -699,15 +689,15 @@ Watch the AgriLanka application demonstration on YouTube.
 
 ### Regional Information
 
-![Regions](docs/screenshots/Region.png)
+![Regions](docs/screenshots/regions.png)
 
 ### Agricultural Seasons
 
-![Seasons](docs/screenshots/Season.png)
+![Seasons](docs/screenshots/seasons.png)
 
 ### Agricultural Analytics
 
-![Analytics](docs/screenshots/Analytics.png)
+![Analytics](docs/screenshots/analytics.png)
 
 ### Data Visualization
 
@@ -715,14 +705,11 @@ Watch the AgriLanka application demonstration on YouTube.
 
 ### Data Explorer
 
-![Data Explorer](docs/screenshots/Data%20explorer.png)
+![Data Explorer](docs/screenshots/data-explorer.png)
 
 ### Application Settings
 
-![Settings](docs/screenshots/Setting.png)
-
----
-
+![Settings](docs/screenshots/settings.png)
 
 ---
 
