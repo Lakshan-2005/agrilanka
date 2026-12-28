@@ -672,25 +672,57 @@ functional testing.
 
 ---
 
+
+## Video Demonstration
+
+Watch the AgriLanka application demonstration on YouTube.
+
+[![AgriLanka Video Demonstration](https://img.youtube.com/vi/ensYEAuDL3w/hqdefault.jpg)](https://youtu.be/ensYEAuDL3w)
+
+[Watch Full Demonstration](https://youtu.be/ensYEAuDL3w)
+
+---
+
 ## Screenshots
 
-Application screenshots will be added after
-final production testing.
+### Homepage
 
-Planned screenshots:
+![Homepage](docs/screenshots/Homepage.png)
 
-- Homepage
-- Dashboard
-- Crop Explorer
-- Crop Details
-- Regional Information
-- Agricultural Seasons
-- Analytics
-- Data Explorer
-- Settings
-- Sinhala interface
-- Tamil interface
-- Mobile interface
+### Dashboard
+
+![Dashboard](docs/screenshots/Dashbord.png)
+
+### Crop Explorer
+
+![Crop Explorer](docs/screenshots/crops.png)
+
+### Regional Information
+
+![Regions](docs/screenshots/Region.png)
+
+### Agricultural Seasons
+
+![Seasons](docs/screenshots/Season.png)
+
+### Agricultural Analytics
+
+![Analytics](docs/screenshots/Analytics.png)
+
+### Data Visualization
+
+![Charts](docs/screenshots/chart.png)
+
+### Data Explorer
+
+![Data Explorer](docs/screenshots/Data%20explorer.png)
+
+### Application Settings
+
+![Settings](docs/screenshots/Setting.png)
+
+---
+
 
 ---
 
