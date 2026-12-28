@@ -1,40 +1,113 @@
+import {
+  Database,
+  Info,
+  ExternalLink,
+} from 'lucide-react'
+
 import type { LucideIcon } from 'lucide-react'
 
 interface CropInfoCardProps {
   title: string
   value?: string | number | null
   icon: LucideIcon
+  source?: 'official' | 'supplementary' | 'unavailable'
+  sourceName?: string
+  sourceUrl?: string
 }
 
 export default function CropInfoCard({
   title,
   value,
   icon: Icon,
+  source,
+  sourceUrl,
 }: CropInfoCardProps) {
+  const hasValue =
+    value !== undefined &&
+    value !== null &&
+    String(value).trim() !== '' &&
+    source !== 'unavailable' &&
+    source !== 'supplementary'
+
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:shadow-md">
+    <article className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F0E3]">
+      <div
+        className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${
+          hasValue
+            ? 'bg-[#E8F0E3] text-[#4C956C]'
+            : 'bg-gray-100 text-gray-400'
+        }`}
+      >
+        <Icon size={24} />
+      </div>
 
-        <Icon
-          size={22}
-          className="text-[#4C956C]"
-        />
+      <h3 className="text-sm font-medium text-gray-500">
+        {title}
+      </h3>
+
+      {hasValue ? (
+        <p className="mt-3 break-words text-xl font-semibold leading-relaxed text-[#123D2B]">
+          {value}
+        </p>
+      ) : (
+        <div className="mt-3">
+
+          <p className="text-lg font-semibold text-gray-500">
+            Data unavailable
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-gray-400">
+            This information has not been provided
+            by the official agricultural API.
+          </p>
+
+        </div>
+      )}
+
+      <div className="mt-auto pt-5">
+
+        <div className="border-t border-gray-100 pt-4">
+
+          {hasValue ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+
+              <span className="flex items-center gap-2 text-xs font-medium text-[#4C956C]">
+
+                <Database size={14} />
+
+                Official API data
+
+              </span>
+
+              <a
+                href={
+                  sourceUrl ||
+                  'https://apiweb.doa.gov.lk'
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-xs text-[#4C956C] hover:underline"
+              >
+                Source
+                <ExternalLink size={12} />
+              </a>
+
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-xs text-gray-500">
+
+              <Info size={14} />
+
+              Not supplied by the API
+
+            </div>
+          )}
+
+        </div>
 
       </div>
 
-      <p className="text-sm text-gray-500">
-        {title}
-      </p>
-
-      <p className="mt-2 text-lg font-semibold text-[#123D2B]">
-        {value === undefined ||
-        value === null ||
-        value === ''
-          ? 'Not available'
-          : value}
-      </p>
-
-    </div>
+    </article>
   )
 }
