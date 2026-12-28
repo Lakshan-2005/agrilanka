@@ -27,13 +27,13 @@ academic project.
 
 ## Live Website
 
-**Production URL:**
+## 🌐 Live Website & Video Demonstration
 
-https://agrilanka-snowy.vercel.app
-
-**GitHub Repository:**
-
-https://github.com/Lakshan-2005/agrilanka
+| Resource | Link |
+|----------|------|
+| 🌱 Live Website | [Launch AgriLanka](https://agrilanka-snowy.vercel.app) |
+| 🎬 Video Demonstration | [Watch on YouTube](https://youtu.be/ensYEAuDL3w) |
+| 💻 Source Code | [GitHub Repository](https://github.com/Lakshan-2005/agrilanka) |
 
 The application is deployed on Vercel using its
 Hobby hosting plan.
