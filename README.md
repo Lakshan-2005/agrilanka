@@ -1,4 +1,8 @@
-# AgriLanka - Agricultural Intelligence Platform
+# AgriNova - Agricultural Intelligence Platform
+
+<img src="public/brand/agrinova-logo.webp" alt="AgriNova logo" width="220" />
+
+**Cultivating Intelligence. Growing Tomorrow.**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
@@ -11,7 +15,7 @@
 
 > Growing a smarter tomorrow through agricultural data.
 
-AgriLanka is a modern agricultural information platform
+AgriNova is a modern agricultural information platform
 that transforms official Sri Lankan agricultural data
 into accessible, interactive and meaningful insights.
 
@@ -29,13 +33,13 @@ academic project.
 
 | Resource | Link |
 |----------|------|
-| Live Website | [Launch AgriLanka](https://agrilanka-snowy.vercel.app) |
+| Live Website | [Launch AgriNova](https://agrilanka-snowy.vercel.app) |
 | Video Demonstration | [Watch on YouTube](https://youtu.be/ensYEAuDL3w) |
 | Source Code | [GitHub Repository](https://github.com/Lakshan-2005/agrilanka) |
 
-The application is deployed on Vercel using its Hobby hosting plan.
+The previous project release is deployed on Vercel using its Hobby hosting plan. The links retain the existing repository and deployment names. Publish the updated AgriNova source and refresh the demo/screenshots before submitting this version.
 
-[![AgriLanka Demo](https://img.youtube.com/vi/ensYEAuDL3w/hqdefault.jpg)](https://youtu.be/ensYEAuDL3w)
+[![AgriNova Demo](https://img.youtube.com/vi/ensYEAuDL3w/hqdefault.jpg)](https://youtu.be/ensYEAuDL3w)
 
 ---
 
@@ -157,7 +161,7 @@ with invented values.
 
 ## Multilingual Support
 
-AgriLanka supports three interface languages.
+AgriNova supports three interface languages.
 
 | Language | Language Code |
 |----------|---------------|
@@ -239,7 +243,7 @@ Technology names and API identifiers remain unchanged.
 
 ## API Integration
 
-AgriLanka integrates with the Department of Agriculture,
+AgriNova integrates with the Department of Agriculture,
 Sri Lanka, through the CROPIX REST API.
 
 ### Official API Base URL
@@ -263,6 +267,10 @@ https://apiweb.doa.gov.lk/
 | GET | /geo-data/agriculture-seasons/all-seasons | Agricultural seasons |
 
 ### API Capabilities
+
+- Two-minute, session-memory dataset cache; validated results only
+- Explicit Refresh invalidates the relevant dataset cache so fresh data is fetched
+- No background polling or private API keys
 
 - Asynchronous data fetching
 - Response validation
@@ -364,8 +372,8 @@ Department of Agriculture API
 ```text
 agrilanka/
 |-- public/
-|   |-- images/
-|   `-- favicon.svg
+|   |-- brand/
+|   `-- images/
 |
 |-- src/
 |   |-- assets/
@@ -404,7 +412,7 @@ agrilanka/
 | /crops/:cropId | Crop Details |
 | /regions | Regional Information |
 | /seasons | Agricultural Seasons |
-| /about | About AgriLanka |
+| /about | About AgriNova |
 
 ### Dashboard
 
@@ -482,13 +490,14 @@ deployed environment.
 
 ```bash
 npm run lint
+npm test
 ```
 
 ---
 
 ## Production Deployment
 
-AgriLanka is deployed on Vercel.
+AgriNova is deployed on Vercel.
 
 | Setting | Configuration |
 |---------|---------------|
@@ -531,8 +540,7 @@ when updates are pushed to the main branch.
 
 ## Production Verification
 
-The following production checks were completed
-on December 29, 2026, Sri Lanka local time.
+The following production checks were documented for the previous release on December 29, 2026, Sri Lanka local time. They are historical, not a verification of this AgriNova redesign.
 
 | Test | Result |
 |------|--------|
@@ -613,7 +621,7 @@ for individual resources.
 
 They do not represent the total website download size.
 
-### Latest Local Production Build
+### Previous Release Local Production Build
 
 | Metric | Result |
 |--------|--------|
@@ -662,12 +670,13 @@ rounded components and agricultural imagery.
 | API credential protection | No private API keys required |
 | Data visualization | Recharts |
 | Multilingual support | English, Sinhala and Tamil |
+| API result caching | Two-minute in-memory cache; manual refresh bypasses cache |
+| Official source attribution | Public and dashboard footers; existing data-source labels |
 | GitHub repository | Available |
 | Live deployment | Available |
 | Project documentation | README.md |
 
-Implementation status does not replace final
-functional testing.
+See [Assignment review](docs/assignment-review.md) for the requirement-by-requirement review, current verification limits and remaining submission actions. Implementation status does not replace final functional testing.
 
 ---
 
@@ -675,9 +684,11 @@ functional testing.
 
 ## Screenshots
 
+These screenshots show the previous release. Replace them with screenshots of the updated site after checking live API data.
+
 ### Homepage
 
-![AgriLanka Homepage](docs/screenshots/home.png)
+![AgriNova Homepage](docs/screenshots/home.png)
 
 ### Agricultural Dashboard
 
@@ -736,7 +747,7 @@ functional testing.
 - Agricultural information should be verified with official
   sources before making practical farming decisions.
 
-AgriLanka is an independent academic project and is not
+AgriNova is an independent academic project and is not
 an official government application.
 
 ---
@@ -744,7 +755,7 @@ an official government application.
 ## Future Improvements
 
 - Expanded official multilingual agricultural datasets
-- Improved API caching
+- Further API caching improvements if needed
 - Advanced geographical visualizations
 - Additional agricultural data integrations
 - Progressive Web App support
@@ -788,7 +799,7 @@ conditions of its original provider.
 ---
 
 <p align="center">
-  <strong>AgriLanka</strong><br>
+  <strong>AgriNova</strong><br>
   Agricultural Intelligence Platform<br>
   Growing a smarter tomorrow.
 </p>

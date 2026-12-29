@@ -1,8 +1,8 @@
+import BrandMark from './BrandMark'
 import { useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
 import {
-  Sprout,
   LayoutDashboard,
   Wheat,
   Map,
@@ -160,7 +160,7 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col bg-[#123D2B] text-white transition-transform duration-300 lg:visible lg:translate-x-0 ${
+        className={`workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col bg-[#123D2B] text-white transition-transform duration-300 lg:visible lg:translate-x-0 ${
           isOpen
             ? 'visible translate-x-0'
             : 'invisible -translate-x-full'
@@ -169,7 +169,7 @@ export default function Sidebar({
 
         {/* Logo */}
 
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 p-5">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-5">
 
           <Link
             to="/"
@@ -177,19 +177,12 @@ export default function Sidebar({
             className="flex min-w-0 items-center gap-3"
           >
 
-            <div className="shrink-0 rounded-xl bg-white/10 p-3">
-
-              <Sprout
-                size={25}
-                className="text-[#D9ED92]"
-              />
-
-            </div>
+            <BrandMark className="h-12 w-12 sm:h-13 sm:w-13" />
 
             <div>
 
-              <h2 className="text-xl font-bold">
-                AgriLanka
+              <h2 className="brand-wordmark text-xl font-bold">
+                AgriNova
               </h2>
 
               <p className="text-[9px] text-[#D9ED92]">
@@ -222,7 +215,7 @@ export default function Sidebar({
             {labels.workspace}
           </p>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
 
             {navigation.map((item) => {
               const Icon = item.icon
@@ -234,9 +227,9 @@ export default function Sidebar({
                   end={item.path === '/dashboard'}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+                    `workspace-nav-link flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-[#4C956C] text-white'
+                        ? 'bg-[#D9ED92] text-[#123D2B] sidebar-active'
                         : 'text-white/70 hover:bg-white/10 hover:text-white'
                     }`
                   }
@@ -279,7 +272,7 @@ export default function Sidebar({
           </Link>
 
           <p className="mt-4 px-4 text-[10px] text-white/40">
-            AgriLanka · {labels.version} 1.0
+            AgriNova · {labels.version} 1.0
           </p>
 
         </div>

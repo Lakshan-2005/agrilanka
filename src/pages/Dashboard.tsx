@@ -101,17 +101,17 @@ export default function Dashboard() {
 
       {/* Welcome banner */}
 
-      <section className="relative overflow-hidden rounded-3xl bg-[#123D2B] p-7 text-white md:p-10">
+      <section className="workspace-banner relative overflow-hidden rounded-3xl bg-[#123D2B] p-7 text-white md:p-10">
 
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#4C956C]/30 blur-3xl" />
 
-        <div className="relative z-10">
+        <div className="relative z-10 max-w-2xl">
 
           <p className="text-xs font-semibold text-[#D9ED92]">
             {text.platform}
           </p>
 
-          <h1 className="mt-4 break-words text-3xl font-bold leading-relaxed md:text-5xl">
+          <h1 className="mt-4 break-words text-3xl font-bold leading-tight md:text-4xl">
             {text.heading}
           </h1>
 
@@ -557,7 +557,7 @@ function StatCard({
 }) {
   return (
 
-    <div className="rounded-2xl border border-green-900/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+    <div className="metric-card rounded-2xl border border-green-900/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
 
       <div className="flex items-center justify-between">
 

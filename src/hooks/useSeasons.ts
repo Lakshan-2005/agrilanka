@@ -1,3 +1,4 @@
+import { invalidateDatasets } from '../services/datasetCache'
 import { useEffect, useState } from 'react'
 import { getSeasons } from '../services/seasonService'
 import type { Season } from '../types/season'
@@ -42,6 +43,7 @@ export default function useSeasons() {
   }, [refreshKey])
 
   function refresh() {
+    invalidateDatasets('seasons:')
     setRefreshKey((previous) => previous + 1)
   }
 

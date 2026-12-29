@@ -200,22 +200,14 @@ export default function About() {
           initial={{ opacity: 0, x: -25 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#4C956C] p-10"
+          className="about-brand-panel relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-3xl p-7 sm:p-10"
         >
 
-          <div className="absolute h-72 w-72 rounded-full border border-white/10" />
+          <img src="/brand/agrinova-logo.webp" width={1254} height={1254}
+            loading="lazy" alt="AgriNova — Cultivating Intelligence. Growing Tomorrow."
+            className="w-full max-w-[370px] rounded-2xl" />
 
-          <div className="absolute h-56 w-56 rounded-full border border-white/20" />
-
-          <div className="absolute h-40 w-40 rounded-full bg-white/10" />
-
-          <Sprout
-            size={130}
-            strokeWidth={1}
-            className="relative z-10 text-[#D9ED92]"
-          />
-
-          <div className="absolute bottom-6 left-6 right-6 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
+          <div className="mt-5 w-full rounded-xl bg-[#123D2B] p-5 text-center">
 
             <p className="text-xs text-white/70">
               {text.intelligence}

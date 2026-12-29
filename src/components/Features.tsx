@@ -54,13 +54,13 @@ export default function Features() {
   ]
 
   return (
-    <section className="bg-white px-6 py-24">
+    <section className="platform-features bg-white px-6 py-20 sm:py-24">
 
       <div className="mx-auto max-w-7xl">
 
         {/* Section heading */}
 
-        <div className="mb-14 text-center">
+        <div className="mb-12 max-w-3xl">
 
           <p className="text-xs font-bold text-[#4C956C]">
             {text.featureBadge}
@@ -70,7 +70,7 @@ export default function Features() {
             {text.featureHeading}
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-gray-500">
+          <p className="mt-5 max-w-xl leading-relaxed text-gray-500">
             {text.featureDescription}
           </p>
 
@@ -104,7 +104,7 @@ export default function Features() {
 
                 <Link
                   to={feature.path}
-                  className="group flex h-full flex-col rounded-3xl border border-green-900/10 bg-[#F6F8F2] p-7 transition-all duration-300 hover:border-[#4C956C] hover:shadow-xl"
+                  className="feature-card group flex h-full flex-col rounded-3xl border border-green-900/10 bg-[#F6F8F2] p-7 transition-all duration-300 hover:border-[#4C956C] hover:shadow-xl"
                 >
 
                   <div className="mb-6 w-fit rounded-2xl bg-[#D9ED92]/40 p-4 text-[#123D2B] transition-colors group-hover:bg-[#123D2B] group-hover:text-white">

@@ -1,3 +1,4 @@
+import { loadDataset } from './datasetCache'
 import type { Season } from '../types/season'
 
 const BASE_URL = '/api/geo-data/agriculture-seasons'
@@ -8,7 +9,7 @@ interface SeasonResponse {
   payloadDto: Season[]
 }
 
-export async function getSeasons(
+async function fetchSeasons(
   signal?: AbortSignal
 ): Promise<Season[]> {
   const response = await fetch(
@@ -32,4 +33,7 @@ export async function getSeasons(
   }
 
   return data.payloadDto
+}
+export function getSeasons(signal?: AbortSignal): Promise<Season[]> {
+  return loadDataset('seasons:all', () => fetchSeasons(signal), signal)
 }

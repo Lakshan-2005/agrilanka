@@ -1,6 +1,6 @@
 export const dashboardTranslations = {
   en: {
-    platform: 'AGRILANKA INTELLIGENCE PLATFORM',
+    platform: 'AGRINOVA INTELLIGENCE PLATFORM',
     heading: 'Agricultural Overview',
     description:
       "Explore Sri Lanka's agricultural landscape through official data, regional insights and intelligent visualizations.",
@@ -47,7 +47,7 @@ export const dashboardTranslations = {
   },
 
   si: {
-    platform: 'AGRILANKA කෘෂිකාර්මික තොරතුරු වේදිකාව',
+    platform: 'AGRINOVA කෘෂිකාර්මික තොරතුරු වේදිකාව',
     heading: 'කෘෂිකාර්මික දළ විශ්ලේෂණය',
     description:
       'නිල දත්ත, ප්‍රාදේශීය තොරතුරු සහ දත්ත දෘශ්‍යකරණ මඟින් ශ්‍රී ලංකාවේ කෘෂිකාර්මික ක්ෂේත්‍රය ගවේෂණය කරන්න.',
@@ -94,7 +94,7 @@ export const dashboardTranslations = {
   },
 
   ta: {
-    platform: 'AGRILANKA விவசாய நுண்ணறிவுத் தளம்',
+    platform: 'AGRINOVA விவசாய நுண்ணறிவுத் தளம்',
     heading: 'விவசாயக் கண்ணோட்டம்',
     description:
       'அதிகாரப்பூர்வ தரவுகள், பிராந்தியத் தகவல்கள் மற்றும் தரவுக் காட்சிப்படுத்தல்கள் மூலம் இலங்கையின் விவசாயத் துறையை ஆராயுங்கள்.',

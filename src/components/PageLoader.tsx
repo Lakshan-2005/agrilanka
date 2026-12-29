@@ -1,4 +1,4 @@
-import { Sprout } from 'lucide-react'
+import BrandMark from './BrandMark'
 
 import {
   motion,
@@ -55,14 +55,7 @@ export default function PageLoader() {
             className="absolute inset-0 rounded-full border-2 border-[#4C956C]/20 border-t-[#4C956C]"
           />
 
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#123D2B]">
-
-            <Sprout
-              size={35}
-              className="text-[#D9ED92]"
-            />
-
-          </div>
+          <BrandMark className="h-16 w-16" />
 
         </div>
 
@@ -71,7 +64,7 @@ export default function PageLoader() {
           className="mt-6 text-xl font-bold text-[#123D2B]"
         >
 
-          AgriLanka
+          AgriNova
 
         </h2>
 

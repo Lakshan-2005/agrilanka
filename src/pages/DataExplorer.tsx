@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import {
   Database,
@@ -326,7 +326,7 @@ export default function DataExplorer() {
 
             {/* Overview banner */}
 
-            <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
+            <section className="page-banner relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
 
               <Database
                 size={220}
@@ -478,7 +478,7 @@ export default function DataExplorer() {
                       exportCSV(
                         filteredRows,
                         dataset.columns,
-                        `agrilanka-${dataset.id}`
+                        `agrinova-${dataset.id}`
                       )
                     }
                     className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-4 py-3 text-sm font-medium text-white hover:bg-[#286447] disabled:opacity-40"
@@ -496,7 +496,7 @@ export default function DataExplorer() {
                     onClick={() =>
                       exportJSON(
                         filteredRows,
-                        `agrilanka-${dataset.id}`
+                        `agrinova-${dataset.id}`
                       )
                     }
                     className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium hover:bg-gray-50 disabled:opacity-40"

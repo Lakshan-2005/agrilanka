@@ -1,3 +1,4 @@
+import { loadDataset } from './datasetCache'
 import type {
   Crop,
   CropCategory,
@@ -52,21 +53,27 @@ async function fetchAllPages<T>(
 }
 
 export function getCropCategories(signal?: AbortSignal) {
-  return fetchAllPages<CropCategory>(
-    'crop-categories',
+  return loadDataset(
+    'crops:crop-categories',
+    () => fetchAllPages<CropCategory>('crop-categories', signal),
     signal
   )
 }
 
 export function getCropSubCategories(signal?: AbortSignal) {
-  return fetchAllPages<CropSubCategory>(
-    'crop-sub-categories',
+  return loadDataset(
+    'crops:crop-sub-categories',
+    () => fetchAllPages<CropSubCategory>('crop-sub-categories', signal),
     signal
   )
 }
 
 export function getCrops(signal?: AbortSignal) {
-  return fetchAllPages<Crop>('crops', signal)
+  return loadDataset(
+    'crops:crops',
+    () => fetchAllPages<Crop>('crops', signal),
+    signal
+  )
 }
 interface CropDetailsResponse {
   message: string | null
@@ -74,7 +81,7 @@ interface CropDetailsResponse {
   payload: Crop
 }
 
-export async function getCropDetails(
+async function fetchCropDetails(
   cropId: string,
   signal?: AbortSignal
 ): Promise<Crop> {
@@ -100,4 +107,11 @@ export async function getCropDetails(
   }
 
   return data.payload
+}
+export function getCropDetails(cropId: string, signal?: AbortSignal): Promise<Crop> {
+  return loadDataset(
+    `crop-detail:${cropId}`,
+    () => fetchCropDetails(cropId, signal),
+    signal
+  )
 }

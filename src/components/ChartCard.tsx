@@ -24,7 +24,7 @@ export default function ChartCard({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className={`min-w-0 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 ${className}`}
+      className={`chart-panel min-w-0 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 ${className}`}
     >
 
       <div className="mb-6 flex items-start gap-3">

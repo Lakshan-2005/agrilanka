@@ -1,8 +1,9 @@
+import { loadDataset } from './datasetCache'
 
 import { apiGet } from './apiClient'
 import type { Province, District } from '../types/api'
 
-export async function getProvinces(): Promise<Province[]> {
+async function fetchProvinces(): Promise<Province[]> {
   const response = await apiGet<Province>(
     '/admin-divisions/provinces'
   )
@@ -13,7 +14,7 @@ export async function getProvinces(): Promise<Province[]> {
   }))
 }
 
-export async function getDistricts(): Promise<District[]> {
+async function fetchDistricts(): Promise<District[]> {
   const firstPage = await apiGet<District>(
     '/admin-divisions/districts?page=0&size=50'
   )
@@ -43,4 +44,12 @@ export async function getDistricts(): Promise<District[]> {
       name: district.provinceDTO.name.trim(),
     },
   }))
+}
+
+export function getProvinces(): Promise<Province[]> {
+  return loadDataset('geography:provinces', fetchProvinces)
+}
+
+export function getDistricts(): Promise<District[]> {
+  return loadDataset('geography:districts', fetchDistricts)
 }

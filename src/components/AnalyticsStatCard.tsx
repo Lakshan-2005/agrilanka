@@ -34,7 +34,7 @@ export default function AnalyticsStatCard({
         duration: 0.4,
         delay: index * 0.08,
       }}
-      className="group min-w-0 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+      className="metric-card group min-w-0 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
     >
 
       <div className="mb-5 flex items-center justify-between gap-3">

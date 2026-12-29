@@ -9,10 +9,10 @@ export const aboutTranslations = {
 
     intelligence: 'AGRICULTURAL INTELLIGENCE',
     slogan: 'Data. Technology. Agriculture.',
-    about: 'ABOUT AGRILANKA',
+    about: 'ABOUT AGRINOVA',
     heading: 'A smarter agricultural future',
 
-    introduction: 'AgriLanka is an agricultural information system developed to make official Sri Lankan agricultural data easier to access, explore and understand.',
+    introduction: 'AgriNova is an agricultural information system developed to make official Sri Lankan agricultural data easier to access, explore and understand.',
 
     introduction2: 'The platform combines agricultural crop information, administrative regions, cultivation seasons and data analytics into a single interactive web application.',
 
@@ -76,7 +76,7 @@ export const aboutTranslations = {
 
     officialSource: 'OFFICIAL DATA SOURCE',
     sourceHeading: 'Powered by Official Agricultural Data',
-    sourceDescription: 'AgriLanka retrieves agricultural information through the CROPIX API provided by the Department of Agriculture, Sri Lanka.',
+    sourceDescription: 'AgriNova retrieves agricultural information through the CROPIX API provided by the Department of Agriculture, Sri Lanka.',
 
     datasets: '6 Datasets',
     explorerDatasets: 'Explorer datasets',
@@ -87,7 +87,7 @@ export const aboutTranslations = {
 
     academic: 'Academic Project',
 
-    academicDescription: 'AgriLanka was developed as an academic Agricultural Information System project to demonstrate frontend development, REST API integration, responsive design, data visualization and software engineering principles.',
+    academicDescription: 'AgriNova was developed as an academic Agricultural Information System project to demonstrate frontend development, REST API integration, responsive design, data visualization and software engineering principles.',
 
     disclaimer: 'This platform is not an official government service. Information is presented as supplied by the source API. Missing or incomplete data is identified where possible.',
 
@@ -108,10 +108,10 @@ export const aboutTranslations = {
 
     intelligence: 'කෘෂිකාර්මික බුද්ධි තොරතුරු',
     slogan: 'දත්ත. තාක්ෂණය. කෘෂිකර්මය.',
-    about: 'AGRILANKA පිළිබඳව',
+    about: 'AGRINOVA පිළිබඳව',
     heading: 'වඩා බුද්ධිමත් කෘෂිකාර්මික අනාගතයක්',
 
-    introduction: 'AgriLanka යනු ශ්‍රී ලංකාවේ නිල කෘෂිකාර්මික දත්ත පහසුවෙන් ලබාගැනීමට, ගවේෂණය කිරීමට සහ අවබෝධ කරගැනීමට නිර්මාණය කළ කෘෂිකාර්මික තොරතුරු පද්ධතියකි.',
+    introduction: 'AgriNova යනු ශ්‍රී ලංකාවේ නිල කෘෂිකාර්මික දත්ත පහසුවෙන් ලබාගැනීමට, ගවේෂණය කිරීමට සහ අවබෝධ කරගැනීමට නිර්මාණය කළ කෘෂිකාර්මික තොරතුරු පද්ධතියකි.',
 
     introduction2: 'මෙම වේදිකාව බෝග තොරතුරු, පරිපාලන ප්‍රදේශ, වගා කන්න සහ දත්ත විශ්ලේෂණය එක් අන්තර්ක්‍රියාකාරී වෙබ් යෙදුමකට ඒකාබද්ධ කරයි.',
 
@@ -175,7 +175,7 @@ export const aboutTranslations = {
 
     officialSource: 'නිල දත්ත මූලාශ්‍රය',
     sourceHeading: 'නිල කෘෂිකාර්මික දත්ත මත පදනම් වූ වේදිකාවක්',
-    sourceDescription: 'AgriLanka ශ්‍රී ලංකා කෘෂිකර්ම දෙපාර්තමේන්තුව සපයන CROPIX API හරහා කෘෂිකාර්මික තොරතුරු ලබා ගනී.',
+    sourceDescription: 'AgriNova ශ්‍රී ලංකා කෘෂිකර්ම දෙපාර්තමේන්තුව සපයන CROPIX API හරහා කෘෂිකාර්මික තොරතුරු ලබා ගනී.',
 
     datasets: 'දත්ත කට්ටල 6',
     explorerDatasets: 'ගවේෂණ දත්ත කට්ටල',
@@ -186,7 +186,7 @@ export const aboutTranslations = {
 
     academic: 'අධ්‍යයන ව්‍යාපෘතිය',
 
-    academicDescription: 'AgriLanka නිර්මාණය කර ඇත්තේ වෙබ් අතුරුමුහුණත් සංවර්ධනය, REST API ඒකාබද්ධ කිරීම, ප්‍රතිචාරාත්මක සැලසුම්, දත්ත දෘශ්‍යකරණය සහ මෘදුකාංග ඉංජිනේරු මූලධර්ම පෙන්වන අධ්‍යයන කෘෂිකාර්මික තොරතුරු පද්ධති ව්‍යාපෘතියක් ලෙසය.',
+    academicDescription: 'AgriNova නිර්මාණය කර ඇත්තේ වෙබ් අතුරුමුහුණත් සංවර්ධනය, REST API ඒකාබද්ධ කිරීම, ප්‍රතිචාරාත්මක සැලසුම්, දත්ත දෘශ්‍යකරණය සහ මෘදුකාංග ඉංජිනේරු මූලධර්ම පෙන්වන අධ්‍යයන කෘෂිකාර්මික තොරතුරු පද්ධති ව්‍යාපෘතියක් ලෙසය.',
 
     disclaimer: 'මෙම වේදිකාව නිල රජයේ සේවාවක් නොවේ. තොරතුරු මූලාශ්‍ර API මගින් සපයන ආකාරයෙන් ඉදිරිපත් කරයි. නොමැති හෝ අසම්පූර්ණ දත්ත හැකි සෑම අවස්ථාවකම හඳුනා දක්වයි.',
 
@@ -207,10 +207,10 @@ export const aboutTranslations = {
 
     intelligence: 'விவசாய நுண்ணறிவு',
     slogan: 'தரவு. தொழில்நுட்பம். விவசாயம்.',
-    about: 'AGRILANKA பற்றி',
+    about: 'AGRINOVA பற்றி',
     heading: 'மேலும் அறிவார்ந்த விவசாய எதிர்காலம்',
 
-    introduction: 'AgriLanka என்பது இலங்கையின் அதிகாரப்பூர்வ விவசாயத் தரவுகளை எளிதாக அணுகவும், ஆராயவும், புரிந்துகொள்ளவும் உருவாக்கப்பட்ட விவசாயத் தகவல் அமைப்பாகும்.',
+    introduction: 'AgriNova என்பது இலங்கையின் அதிகாரப்பூர்வ விவசாயத் தரவுகளை எளிதாக அணுகவும், ஆராயவும், புரிந்துகொள்ளவும் உருவாக்கப்பட்ட விவசாயத் தகவல் அமைப்பாகும்.',
 
     introduction2: 'பயிர்த் தகவல்கள், நிர்வாகப் பகுதிகள், பயிரிடும் பருவங்கள் மற்றும் தரவுப் பகுப்பாய்வு ஆகியவற்றை ஒரே ஊடாடும் இணையப் பயன்பாட்டில் இந்தத் தளம் ஒருங்கிணைக்கிறது.',
 
@@ -274,7 +274,7 @@ export const aboutTranslations = {
 
     officialSource: 'அதிகாரப்பூர்வ தரவு மூலம்',
     sourceHeading: 'அதிகாரப்பூர்வ விவசாயத் தரவுகளால் இயங்கும் தளம்',
-    sourceDescription: 'இலங்கை விவசாயத் திணைக்களம் வழங்கும் CROPIX API மூலம் AgriLanka விவசாயத் தகவல்களைப் பெறுகிறது.',
+    sourceDescription: 'இலங்கை விவசாயத் திணைக்களம் வழங்கும் CROPIX API மூலம் AgriNova விவசாயத் தகவல்களைப் பெறுகிறது.',
 
     datasets: '6 தரவுத் தொகுப்புகள்',
     explorerDatasets: 'ஆய்வுத் தரவுத் தொகுப்புகள்',
@@ -285,7 +285,7 @@ export const aboutTranslations = {
 
     academic: 'கல்விசார் திட்டம்',
 
-    academicDescription: 'AgriLanka என்பது முன்பக்க மென்பொருள் உருவாக்கம், REST API ஒருங்கிணைப்பு, திரைக்கு ஏற்ப மாறும் வடிவமைப்பு, தரவுக் காட்சிப்படுத்தல் மற்றும் மென்பொருள் பொறியியல் கொள்கைகளை விளக்கும் கல்விசார் விவசாயத் தகவல் அமைப்புத் திட்டமாக உருவாக்கப்பட்டது.',
+    academicDescription: 'AgriNova என்பது முன்பக்க மென்பொருள் உருவாக்கம், REST API ஒருங்கிணைப்பு, திரைக்கு ஏற்ப மாறும் வடிவமைப்பு, தரவுக் காட்சிப்படுத்தல் மற்றும் மென்பொருள் பொறியியல் கொள்கைகளை விளக்கும் கல்விசார் விவசாயத் தகவல் அமைப்புத் திட்டமாக உருவாக்கப்பட்டது.',
 
     disclaimer: 'இந்தத் தளம் அதிகாரப்பூர்வ அரசாங்கச் சேவை அல்ல. மூல API வழங்கும் தகவல்கள் அவ்வாறே வழங்கப்படுகின்றன. கிடைக்காத அல்லது முழுமையற்ற தரவுகள் இயன்றவரை அடையாளப்படுத்தப்படுகின்றன.',
 

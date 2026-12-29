@@ -176,7 +176,7 @@ export default function Settings() {
 
         {/* Banner */}
 
-        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
+        <section className="page-banner relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-6 text-white sm:p-8">
 
           <SettingsIcon
             size={210}

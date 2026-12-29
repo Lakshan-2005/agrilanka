@@ -1,3 +1,5 @@
+import BrandMark from '../components/BrandMark'
+import SourceAttribution from '../components/SourceAttribution'
 import { useState, useCallback } from 'react'
 
 import {
@@ -8,7 +10,6 @@ import {
 
 import {
   Menu,
-  Sprout,
   ChevronRight,
   Globe,
 } from 'lucide-react'
@@ -80,7 +81,7 @@ export default function DashboardLayout() {
       : labels.notFound
 
   return (
-    <div className="min-h-screen bg-[#F6F8F2]">
+    <div className="workspace-shell min-h-screen bg-[#F6F8F2]">
 
       <Sidebar
         isOpen={sidebarOpen}
@@ -91,7 +92,7 @@ export default function DashboardLayout() {
 
         {/* Dashboard header */}
 
-        <header className="sticky top-0 z-30 flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-green-900/10 bg-white/90 px-3 py-3 backdrop-blur-xl sm:px-6 md:px-8">
+        <header className="workspace-header sticky top-0 z-30 flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-green-900/10 bg-white/90 px-3 py-3 backdrop-blur-xl sm:px-6 md:px-8">
 
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
 
@@ -108,13 +109,10 @@ export default function DashboardLayout() {
             <Link
               to="/"
               aria-label={t('home')}
-              className="hidden shrink-0 rounded-lg bg-[#123D2B] p-2 sm:block lg:hidden"
+              className="hidden shrink-0 sm:block lg:hidden"
             >
 
-              <Sprout
-                size={20}
-                className="text-[#D9ED92]"
-              />
+              <BrandMark className="h-9 w-9" />
 
             </Link>
 
@@ -186,9 +184,7 @@ export default function DashboardLayout() {
 
             </div>
 
-            <div className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#123D2B] text-sm font-bold text-white sm:flex">
-              AL
-            </div>
+            <div className="hidden sm:block" aria-hidden="true"><BrandMark className="h-10 w-10" /></div>
 
           </div>
 
@@ -206,11 +202,12 @@ export default function DashboardLayout() {
 
         <footer className="border-t border-green-900/10 px-6 py-5 text-center text-xs text-gray-500">
 
-          AgriLanka — {labels.system}
+          AgriNova — {labels.system}
 
           <span className="mx-2">·</span>
 
           {labels.country}
+          <div className="mt-2"><SourceAttribution /></div>
 
         </footer>
 

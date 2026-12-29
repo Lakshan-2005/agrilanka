@@ -33,7 +33,7 @@ export async function apiGet<T>(
     return data
 
   } catch (error) {
-    console.error('AgriLanka API Error:', error)
+    console.error('AgriNova API Error:', error)
 
     throw error
   }

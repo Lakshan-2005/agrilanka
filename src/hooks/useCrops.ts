@@ -1,3 +1,4 @@
+import { invalidateDatasets } from '../services/datasetCache'
 import { useEffect, useState } from 'react'
 
 import {
@@ -68,6 +69,7 @@ export default function useCrops() {
   }, [refreshKey])
 
   function refresh() {
+    invalidateDatasets('crops:')
     setRefreshKey((previous) => previous + 1)
   }
 

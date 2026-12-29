@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import {
   Sprout,
@@ -257,7 +257,7 @@ export default function Analytics() {
     const link = document.createElement('a')
 
     link.href = url
-    link.download = 'agrilanka-analytics.json'
+    link.download = 'agrinova-analytics.json'
 
     document.body.appendChild(link)
     link.click()
@@ -404,7 +404,7 @@ export default function Analytics() {
 
             {/* Analytics banner */}
 
-            <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-8 text-white">
+            <section className="page-banner relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#123D2B] to-[#286447] p-8 text-white">
 
               <ChartNoAxesCombined
                 size={220}

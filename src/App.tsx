@@ -66,7 +66,7 @@ function ScrollToTop() {
 
 function PublicLayout() {
   return (
-    <>
+    <div className="public-shell">
 
       <Navbar />
 
@@ -78,7 +78,7 @@ function PublicLayout() {
 
       <Footer />
 
-    </>
+    </div>
   )
 }
 

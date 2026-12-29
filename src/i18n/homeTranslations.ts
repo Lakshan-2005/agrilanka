@@ -11,7 +11,7 @@ export const homeTranslations = {
     officialData: 'Official Agricultural Data',
     department: 'Department of Agriculture',
     country: 'Sri Lanka',
-    exploreAgriLanka: 'EXPLORE AGRILANKA',
+    exploreAgriNova: 'EXPLORE AGRINOVA',
     cropTitle: 'Crop Intelligence',
     cropDescription: 'Explore agricultural crops',
     regionTitle: 'Regional Insights',
@@ -44,7 +44,7 @@ export const homeTranslations = {
     academicProject: 'Academic Project.',
     system: 'Agricultural Information System',
     disclaimer:
-      'AgriLanka is an independent educational project. It is not an official government website. Agricultural information is sourced from the Department of Agriculture API and may be incomplete or subject to change.',
+      'AgriNova is an independent educational project. It is not an official government website. Agricultural information is sourced from the Department of Agriculture API and may be incomplete or subject to change.',
   },
 
   si: {
@@ -59,7 +59,7 @@ export const homeTranslations = {
     officialData: 'නිල කෘෂිකාර්මික දත්ත',
     department: 'කෘෂිකර්ම දෙපාර්තමේන්තුව',
     country: 'ශ්‍රී ලංකාව',
-    exploreAgriLanka: 'AgriLanka ගවේෂණය කරන්න',
+    exploreAgriNova: 'AgriNova ගවේෂණය කරන්න',
     cropTitle: 'බෝග තොරතුරු',
     cropDescription: 'කෘෂිකාර්මික බෝග ගවේෂණය කරන්න',
     regionTitle: 'ප්‍රාදේශීය තොරතුරු',
@@ -92,7 +92,7 @@ export const homeTranslations = {
     academicProject: 'අධ්‍යයන ව්‍යාපෘතියකි.',
     system: 'කෘෂිකාර්මික තොරතුරු පද්ධතිය',
     disclaimer:
-      'AgriLanka යනු ස්වාධීන අධ්‍යාපනික ව්‍යාපෘතියකි. මෙය නිල රාජ්‍ය වෙබ් අඩවියක් නොවේ. කෘෂිකාර්මික තොරතුරු කෘෂිකර්ම දෙපාර්තමේන්තුවේ API වෙතින් ලබාගන්නා අතර ඒවා අසම්පූර්ණ හෝ වෙනස් විය හැකිය.',
+      'AgriNova යනු ස්වාධීන අධ්‍යාපනික ව්‍යාපෘතියකි. මෙය නිල රාජ්‍ය වෙබ් අඩවියක් නොවේ. කෘෂිකාර්මික තොරතුරු කෘෂිකර්ම දෙපාර්තමේන්තුවේ API වෙතින් ලබාගන්නා අතර ඒවා අසම්පූර්ණ හෝ වෙනස් විය හැකිය.',
   },
 
   ta: {
@@ -107,7 +107,7 @@ export const homeTranslations = {
     officialData: 'அதிகாரப்பூர்வ விவசாயத் தரவு',
     department: 'விவசாயத் திணைக்களம்',
     country: 'இலங்கை',
-    exploreAgriLanka: 'AgriLanka தளத்தை ஆராயுங்கள்',
+    exploreAgriNova: 'AgriNova தளத்தை ஆராயுங்கள்',
     cropTitle: 'பயிர்த் தகவல்கள்',
     cropDescription: 'விவசாயப் பயிர்களை ஆராயுங்கள்',
     regionTitle: 'பிராந்தியத் தகவல்கள்',
@@ -140,6 +140,6 @@ export const homeTranslations = {
     academicProject: 'கல்வித் திட்டம்.',
     system: 'விவசாய தகவல் அமைப்பு',
     disclaimer:
-      'AgriLanka ஒரு சுயாதீன கல்வித் திட்டமாகும். இது அதிகாரப்பூர்வ அரசாங்க இணையதளம் அல்ல. விவசாயத் தகவல்கள் விவசாயத் திணைக்களத்தின் API இலிருந்து பெறப்படுகின்றன. அவை முழுமையற்றதாகவோ மாற்றத்திற்கு உட்பட்டதாகவோ இருக்கலாம்.',
+      'AgriNova ஒரு சுயாதீன கல்வித் திட்டமாகும். இது அதிகாரப்பூர்வ அரசாங்க இணையதளம் அல்ல. விவசாயத் தகவல்கள் விவசாயத் திணைக்களத்தின் API இலிருந்து பெறப்படுகின்றன. அவை முழுமையற்றதாகவோ மாற்றத்திற்கு உட்பட்டதாகவோ இருக்கலாம்.',
   },
 }

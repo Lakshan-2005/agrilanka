@@ -36,7 +36,7 @@ export default function CropCard({
     text.uncategorized
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="crop-card group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 
       {/* Crop image */}
 
@@ -95,7 +95,7 @@ export default function CropCard({
 
       {/* Crop information */}
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
 
         <p className="mb-2 text-xs font-semibold tracking-wider text-[#4C956C]">
 
@@ -118,7 +118,7 @@ export default function CropCard({
 
         {/* Environmental information */}
 
-        <div className="mt-5 space-y-3 border-t border-gray-100 pt-4">
+        <div className="mt-5 mb-5 flex-1 space-y-3 border-t border-gray-100 pt-4">
 
           <div className="flex items-center gap-2 text-sm text-gray-600">
 
@@ -158,7 +158,7 @@ export default function CropCard({
 
         <Link
           to={`${basePath}/${encodeURIComponent(crop.cropId)}`}
-          className="mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-[#F0F7ED] px-4 py-3 text-sm font-semibold text-[#123D2B] transition-colors duration-300 hover:bg-[#123D2B] hover:text-white"
+          className="mt-auto flex w-full items-center justify-between gap-3 rounded-xl bg-[#F0F7ED] px-4 py-3 text-sm font-semibold text-[#123D2B] transition-colors duration-300 hover:bg-[#123D2B] hover:text-white"
         >
 
           {text.viewDetails}

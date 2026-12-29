@@ -1,8 +1,8 @@
+import BrandMark from './BrandMark'
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
 import {
-  Sprout,
   ArrowUpRight,
   Menu,
   X,
@@ -78,11 +78,11 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-green-900/10 bg-[#F6F8F2]/90 backdrop-blur-xl">
+    <header className="public-navbar sticky top-0 z-50 backdrop-blur-xl">
 
       <nav
         aria-label={t('home')}
-        className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6"
+        className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-7"
       >
 
         <Link
@@ -91,22 +91,15 @@ export default function Navbar() {
           className="flex min-w-0 items-center gap-3"
         >
 
-          <div className="shrink-0 rounded-xl bg-[#123D2B] p-3">
-
-            <Sprout
-              size={26}
-              className="text-[#D9ED92]"
-            />
-
-          </div>
+          <BrandMark className="h-12 w-12 sm:h-13 sm:w-13" />
 
           <div>
 
-            <h1 className="text-xl font-bold tracking-tight text-[#123D2B] sm:text-2xl">
-              AgriLanka
-            </h1>
+            <span className="brand-wordmark block text-xl font-bold tracking-tight text-[#123D2B] sm:text-2xl">
+              AgriNova
+            </span>
 
-            <p className="text-[8px] font-semibold text-[#4C956C] sm:text-[9px]">
+            <p className="text-[8px] font-semibold tracking-[.07em] text-[#4C956C] sm:text-[9px]">
               {tagline}
             </p>
 
@@ -116,7 +109,7 @@ export default function Navbar() {
 
         {/* Desktop navigation */}
 
-        <div className="hidden items-center gap-5 xl:flex">
+        <div className="hidden min-w-0 flex-wrap items-center justify-center gap-4 xl:flex 2xl:gap-7">
 
           {navLinks.map((link) => (
 
@@ -147,7 +140,7 @@ export default function Navbar() {
 
           <Link
             to="/dashboard"
-            className="flex items-center gap-2 rounded-xl bg-[#123D2B] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#24573D] hover:shadow-lg"
+            className="flex items-center gap-2 rounded-full bg-[#123D2B] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#24573D] hover:shadow-lg"
           >
 
             {t('dashboard')}

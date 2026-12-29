@@ -1,3 +1,4 @@
+import { invalidateDatasets } from '../services/datasetCache'
 import { useEffect, useState } from 'react'
 import { getCropDetails } from '../services/cropService'
 import type { Crop } from '../types/crop'
@@ -50,6 +51,7 @@ export default function useCropDetails(cropId: string) {
   }, [cropId, refreshKey])
 
   function refresh() {
+    invalidateDatasets(`crop-detail:${cropId}`)
     setRefreshKey((previous) => previous + 1)
   }
 

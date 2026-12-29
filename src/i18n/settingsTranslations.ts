@@ -2,9 +2,9 @@ export const settingsTranslations = {
   en: {
     tagline: 'WORKSPACE PREFERENCES',
     heading: 'Settings',
-    description: 'Customize your AgriLanka experience.',
+    description: 'Customize your AgriNova experience.',
     banner: 'PERSONALIZED WORKSPACE',
-    bannerHeading: 'Make AgriLanka yours',
+    bannerHeading: 'Make AgriNova yours',
     bannerDescription: 'Manage your appearance, language, accessibility and data display preferences. Your settings are stored locally in your browser.',
 
     language: 'Language',
@@ -57,9 +57,9 @@ export const settingsTranslations = {
   si: {
     tagline: 'වැඩබිම් මනාප',
     heading: 'සැකසුම්',
-    description: 'ඔබගේ AgriLanka අත්දැකීම අභිරුචිකරණය කරන්න.',
+    description: 'ඔබගේ AgriNova අත්දැකීම අභිරුචිකරණය කරන්න.',
     banner: 'පුද්ගලීකරණය කළ වැඩබිම',
-    bannerHeading: 'AgriLanka ඔබට ගැළපෙන ලෙස සකසන්න',
+    bannerHeading: 'AgriNova ඔබට ගැළපෙන ලෙස සකසන්න',
     bannerDescription: 'පෙනුම, භාෂාව, ප්‍රවේශ්‍යතාව සහ දත්ත පෙන්වීමේ මනාප කළමනාකරණය කරන්න. ඔබගේ සැකසුම් බ්‍රවුසරයේ ගබඩා වේ.',
 
     language: 'භාෂාව',
@@ -112,9 +112,9 @@ export const settingsTranslations = {
   ta: {
     tagline: 'பணியிட விருப்பத்தேர்வுகள்',
     heading: 'அமைப்புகள்',
-    description: 'உங்கள் AgriLanka அனுபவத்தைத் தனிப்பயனாக்குங்கள்.',
+    description: 'உங்கள் AgriNova அனுபவத்தைத் தனிப்பயனாக்குங்கள்.',
     banner: 'தனிப்பயனாக்கப்பட்ட பணியிடம்',
-    bannerHeading: 'AgriLanka உங்களுக்கு ஏற்றவாறு அமையட்டும்',
+    bannerHeading: 'AgriNova உங்களுக்கு ஏற்றவாறு அமையட்டும்',
     bannerDescription: 'தோற்றம், மொழி, அணுகல்தன்மை மற்றும் தரவுக் காட்சி விருப்பங்களை நிர்வகிக்கவும். உங்கள் அமைப்புகள் உலாவியில் சேமிக்கப்படும்.',
 
     language: 'மொழி',

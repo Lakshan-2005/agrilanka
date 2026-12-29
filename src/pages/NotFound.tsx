@@ -19,7 +19,7 @@ const translations = {
     dashboard: 'Back to Dashboard',
     home: 'Back to Home',
     crops: 'Explore Crops',
-    footer: 'AGRILANKA · AGRICULTURAL INTELLIGENCE',
+    footer: 'AGRINOVA · AGRICULTURAL INTELLIGENCE',
   },
 
   si: {
@@ -30,7 +30,7 @@ const translations = {
     dashboard: 'උපකරණ පුවරුව වෙත',
     home: 'මුල් පිටුව වෙත',
     crops: 'බෝග ගවේෂණය කරන්න',
-    footer: 'AGRILANKA · කෘෂිකාර්මික බුද්ධි තොරතුරු',
+    footer: 'AGRINOVA · කෘෂිකාර්මික බුද්ධි තොරතුරු',
   },
 
   ta: {
@@ -41,7 +41,7 @@ const translations = {
     dashboard: 'கட்டுப்பாட்டுப் பலகைக்குத் திரும்பவும்',
     home: 'முகப்புக்குத் திரும்பவும்',
     crops: 'பயிர்களை ஆராயுங்கள்',
-    footer: 'AGRILANKA · விவசாய நுண்ணறிவு',
+    footer: 'AGRINOVA · விவசாய நுண்ணறிவு',
   },
 }
 

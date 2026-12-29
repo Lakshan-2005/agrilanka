@@ -1,5 +1,6 @@
+import SourceAttribution from './SourceAttribution'
+import BrandMark from './BrandMark'
 import {
-  Sprout,
   ArrowUpRight,
   Database,
   Globe,
@@ -62,7 +63,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-[#123D2B] text-white">
+    <footer className="site-footer bg-[#123D2B] text-white">
 
       <div className="mx-auto max-w-7xl px-6 py-16">
 
@@ -77,19 +78,12 @@ export default function Footer() {
               className="flex items-center gap-3"
             >
 
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
-
-                <Sprout
-                  size={28}
-                  className="text-[#D9ED92]"
-                />
-
-              </div>
+              <BrandMark className="h-12 w-12 sm:h-13 sm:w-13" />
 
               <div>
 
                 <h2 className="text-2xl font-bold">
-                  AgriLanka
+                  AgriNova
                 </h2>
 
                 <p className="text-[9px] text-[#D9ED92]">
@@ -243,7 +237,7 @@ export default function Footer() {
 
             <p className="text-xs text-white/50">
 
-              © {new Date().getFullYear()} AgriLanka.
+              © {new Date().getFullYear()} AgriNova.
               {' '}
               {text.academicProject}
 
@@ -262,7 +256,9 @@ export default function Footer() {
 
           </div>
 
-          <p className="mt-5 max-w-4xl text-xs leading-relaxed text-white/50">
+          <div className="mt-6 text-sm text-[#D9ED92]"><SourceAttribution /></div>
+
+          <p className="mt-5 max-w-4xl text-xs leading-relaxed text-white/60">
 
             {text.disclaimer}
 

@@ -1,3 +1,4 @@
+import { invalidateDatasets } from '../services/datasetCache'
 
 import { useState, useEffect } from 'react'
 
@@ -62,6 +63,7 @@ export function useGeography() {
   }, [requestVersion])
 
   function refresh() {
+    invalidateDatasets('geography:')
     setRequestVersion((previous) => previous + 1)
   }
 
